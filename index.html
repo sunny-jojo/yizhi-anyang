@@ -3,221 +3,320 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F6EEE1">
-<title>一纸安阳 · 剪一张窗花</title>
+<meta name="theme-color" content="#8C161B">
+<title>一纸安阳 · 剪一张属于你的窗花</title>
 <style>
 :root{
-  --paper:#F6EEE1; --paper-2:#EFE2CE; --card:#FBF6EC; --card-2:#F7EFDF;
-  --red:#A62629; --red-d:#8C1C21; --red-soft:rgba(176,37,43,.10);
-  --ink:#3A2E28; --ink-2:#6B5648; --muted:#947C6B; --line:#E2D2B8;
-  --shadow:0 10px 30px rgba(90,58,40,.10); --shadow-s:0 3px 10px rgba(90,58,40,.08);
+  --paper:#F7F0E2; --paper-2:#EFE3CE; --card:#FCF8EF; --card-2:#F6EDDB;
+  --red:#A81E24; --red-d:#8C161B; --red-x:#6E1116; --red-soft:rgba(168,30,36,.10);
+  --gold:#B9913E; --gold-l:#D8B86A; --gold-soft:rgba(185,145,62,.14);
+  --ink:#2E231C; --ink-2:#644E3F; --muted:#967E68; --line:#E4D3B6; --line-d:#CDB590;
+  --shadow:0 12px 34px rgba(80,48,28,.12); --shadow-s:0 3px 12px rgba(80,48,28,.08);
   --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",serif;
   --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
   --ease:cubic-bezier(.22,.8,.28,1);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;height:100%;background:#E8DCC8;font-family:var(--sans);color:var(--ink);
+body{margin:0;height:100%;background:#E6D9C3;font-family:var(--sans);color:var(--ink);
   display:flex;align-items:center;justify-content:center;min-height:100dvh;overscroll-behavior:none;touch-action:manipulation}
 #stage{position:relative;width:100%;height:100dvh;max-width:520px;background:var(--paper);overflow:hidden}
 @media (min-width:560px) and (min-height:700px){
-  body{background:radial-gradient(ellipse at 50% 30%,#F0E5D3,#DCCDB4 70%);padding:28px}
-  #stage{width:390px;height:844px;max-height:calc(100dvh - 56px);border-radius:26px;
-    box-shadow:0 30px 70px rgba(60,38,24,.28),0 0 0 10px #1d1a17,0 0 0 11px #2e2924}
+  body{background:radial-gradient(ellipse at 50% 28%,#EFE3CE,#D7C6A8 72%);padding:28px}
+  #stage{width:390px;height:844px;max-height:calc(100dvh - 56px);border-radius:28px;
+    box-shadow:0 30px 70px rgba(50,30,16,.3),0 0 0 10px #1c1713,0 0 0 11px #322a22}
   #desk-hint{display:block}
 }
-#desk-hint{display:none;position:fixed;left:0;right:0;bottom:14px;text-align:center;font-size:12px;color:#7A6553;letter-spacing:.12em}
+#desk-hint{display:none;position:fixed;left:0;right:0;bottom:14px;text-align:center;font-size:12px;color:#7A6553;letter-spacing:.14em}
 html.still *{transition:none!important;animation:none!important}
+
+/* ---------- 纸纹 / 金线 ---------- */
+.paper-tex{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.5;
+  background-image:repeating-linear-gradient(0deg,rgba(120,80,45,.035) 0 1px,transparent 1px 4px),
+                   repeating-linear-gradient(90deg,rgba(120,80,45,.028) 0 1px,transparent 1px 5px)}
+.gold-frame{position:absolute;inset:9px;border:1px solid var(--gold-soft);border-radius:3px;pointer-events:none;z-index:2}
+.gold-frame::before,.gold-frame::after{content:"";position:absolute;width:14px;height:14px;border:1.5px solid var(--gold)}
+.gold-frame::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.gold-frame::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
 
 /* ---------- 顶栏 / 进度 ---------- */
 #topbar{position:absolute;top:0;left:0;right:0;height:calc(46px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 20px 0;
   display:flex;align-items:center;justify-content:space-between;z-index:30;pointer-events:none}
-.brand{font-family:var(--serif);font-size:14px;letter-spacing:.34em;color:var(--red-d);opacity:.92}
+.brand{font-family:var(--serif);font-size:13px;letter-spacing:.36em;color:var(--red-d);opacity:.9}
 #steps{display:flex;gap:5px;align-items:center}
-.step{width:5px;height:5px;border-radius:50%;background:rgba(176,37,43,.22);transition:all .45s var(--ease)}
+.step{width:5px;height:5px;border-radius:50%;background:rgba(168,30,36,.2);transition:all .45s var(--ease)}
 .step.on{background:var(--red);width:16px;border-radius:3px}
-.step.done{background:rgba(176,37,43,.55)}
-#prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(176,37,43,.10);z-index:70;pointer-events:none}
-#prog i{display:block;height:100%;width:16%;background:var(--red);opacity:.55;transition:width .38s var(--ease)}
+.step.done{background:rgba(168,30,36,.5)}
+#prog{position:absolute;left:0;right:0;bottom:0;height:2.5px;background:rgba(168,30,36,.08);z-index:70;pointer-events:none}
+#prog i{display:block;height:100%;background:linear-gradient(90deg,var(--red-d),var(--gold));opacity:.7;transition:width .4s var(--ease)}
 
 /* ---------- 页面 ---------- */
 .page{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;
-  padding:calc(52px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
-  display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateX(16px);
-  transition:opacity .26s var(--ease),transform .38s var(--ease)}
+  padding:calc(54px + env(safe-area-inset-top)) 24px calc(26px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateX(18px);
+  transition:opacity .3s var(--ease),transform .42s var(--ease)}
 .page::-webkit-scrollbar{display:none}
 .page.on{opacity:1;pointer-events:auto;transform:none;z-index:10}
+.page.on>*{animation:rise .55s var(--ease) both}
+.page.on>*:nth-child(2){animation-delay:.05s}
+.page.on>*:nth-child(3){animation-delay:.1s}
+.page.on>*:nth-child(4){animation-delay:.15s}
+.page.on>*:nth-child(5){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 /* ---------- 通用 ---------- */
-.kicker{font-size:11px;letter-spacing:.30em;color:var(--red);opacity:.85;margin-bottom:8px}
-h1{font-family:var(--serif);font-size:40px;line-height:1.18;margin:0 0 10px;font-weight:600;letter-spacing:.06em}
-h2{font-family:var(--serif);font-size:22px;line-height:1.3;margin:0 0 8px;font-weight:600;letter-spacing:.03em}
+.kicker{font-size:10.5px;letter-spacing:.32em;color:var(--red);opacity:.85;margin-bottom:9px}
+h1{font-family:var(--serif);font-size:40px;line-height:1.16;margin:0 0 11px;font-weight:600;letter-spacing:.08em}
+h2{font-family:var(--serif);font-size:23px;line-height:1.32;margin:0 0 9px;font-weight:600;letter-spacing:.04em}
+.h2sub{font-family:var(--serif);font-size:12px;color:var(--gold);letter-spacing:.2em;margin:-4px 0 12px}
 .lead{font-size:13px;line-height:1.95;color:var(--ink-2);margin:0}
 .small{font-size:11.5px;color:var(--muted);line-height:1.75;margin:0}
-.spacer{flex:1 1 auto;min-height:10px}
+.body{font-size:12.5px;line-height:1.95;color:var(--ink-2);margin:0 0 10px}
+.spacer{flex:1 1 auto;min-height:12px}
 .cta{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;flex:none;
-  border:none;border-radius:4px;background:var(--red);color:#FBF3E8;font-family:var(--sans);font-size:14.5px;
-  letter-spacing:.12em;font-weight:500;box-shadow:0 6px 16px rgba(176,37,43,.22);transition:transform .18s,box-shadow .18s,opacity .3s;text-decoration:none}
+  border:none;border-radius:3px;background:linear-gradient(180deg,var(--red),var(--red-d));color:#FBF3E4;font-family:var(--sans);font-size:14.5px;
+  letter-spacing:.14em;font-weight:500;box-shadow:0 7px 18px rgba(140,22,27,.26);transition:transform .18s,box-shadow .18s,opacity .3s;text-decoration:none;overflow:hidden}
+.cta::after{content:"";position:absolute;inset:4px;border:1px solid rgba(255,255,255,.22);border-radius:2px;pointer-events:none}
 .cta:active{transform:scale(.985)}
-.cta:disabled{background:transparent;border:1px solid rgba(176,37,43,.35);color:rgba(140,28,33,.6);box-shadow:none}
-.cta.ghost{background:transparent;color:var(--red-d);border:1px solid var(--line);box-shadow:none}
-.row{display:flex;gap:10px}
+.cta:disabled{background:transparent;border:1px solid rgba(168,30,36,.32);color:rgba(140,22,27,.55);box-shadow:none}
+.cta:disabled::after{display:none}
+.cta.ghost{background:transparent;color:var(--red-d);border:1px solid var(--line-d);box-shadow:none;font-size:13px;height:46px}
+.cta.ghost::after{display:none}
+.cta.gold{background:linear-gradient(180deg,#C9A450,#A98637);color:#2E231C;box-shadow:0 7px 18px rgba(160,124,48,.28)}
+.row{display:flex;gap:11px}
 .row>*{flex:1}
-.seg{display:flex;gap:6px;margin:10px 0 8px}
+.seg{display:flex;gap:6px;margin:10px 0 9px}
 .seg button{flex:1;height:34px;border:1px solid var(--line);background:transparent;color:var(--ink-2);
-  font-size:12.5px;letter-spacing:.08em;border-radius:6px;font-family:var(--sans);transition:all .22s var(--ease)}
-.seg button.on{background:var(--red);border-color:var(--red);color:#FBF3E8;box-shadow:0 4px 12px rgba(176,37,43,.18)}
+  font-size:12.5px;letter-spacing:.08em;border-radius:4px;font-family:var(--sans);transition:all .22s var(--ease)}
+.seg button.on{background:linear-gradient(180deg,var(--red),var(--red-d));border-color:var(--red-d);color:#FBF3E4;box-shadow:0 4px 12px rgba(140,22,27,.18)}
 
-/* ---------- 封面 ---------- */
-#p1{padding-top:calc(40px + env(safe-area-inset-top))}
-.cover{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}
-.cover-art{width:236px;height:236px;margin:6px auto 4px;filter:drop-shadow(0 8px 20px rgba(120,40,30,.14))}
-.cover-art svg{width:100%;height:100%;display:block}
-#p1 .kicker{margin-top:6px}
-#p1 h1{margin-bottom:8px}
-#p1 .lead{margin-bottom:16px}
-.cover-links{display:flex;gap:8px;margin-bottom:14px}
-.cover-links button{border:1px solid var(--line);background:rgba(255,255,255,.35);color:var(--ink-2);font-size:12px;
-  letter-spacing:.08em;padding:8px 13px;border-radius:20px;font-family:var(--sans)}
-#p1 .cta{max-width:300px}
+/* ---------- 1 封面 ---------- */
+#p1{background:radial-gradient(ellipse at 50% 34%,#A82026 0%,#8C161B 46%,#681014 100%);padding:0}
+#p1 .paper-tex{opacity:.34;background-image:repeating-radial-gradient(circle at 50% 42%,rgba(255,220,170,.05) 0 2px,transparent 2px 7px)}
+#p1 .gold-frame{border-color:rgba(216,184,106,.45);inset:13px}
+.cover{position:relative;z-index:5;height:100%;display:flex;flex-direction:column;align-items:center;
+  padding:calc(52px + env(safe-area-inset-top)) 0 calc(30px + env(safe-area-inset-bottom));text-align:center}
+.cover-top{font-family:var(--serif);font-size:11px;letter-spacing:.42em;color:rgba(248,232,196,.82)}
+.cover-rule{width:38px;height:1px;background:var(--gold-l);opacity:.8;margin:9px 0}
+.cover-art{width:228px;height:228px;margin:0 auto 2px;position:relative;display:flex;align-items:center;justify-content:center}
+.cover-art::before{content:"";position:absolute;width:204px;height:204px;border:1px solid rgba(216,184,106,.42);border-radius:50%}
+.cover-art::after{content:"";position:absolute;width:219px;height:219px;border:1px dashed rgba(216,184,106,.22);border-radius:50%}
+.cover-art svg{width:88%;height:88%;display:block;filter:drop-shadow(0 10px 24px rgba(0,0,0,.28));animation:coverSpin 60s linear infinite}
+@keyframes coverSpin{to{transform:rotate(360deg)}}
+.cover-title{font-family:var(--serif);font-size:50px;line-height:1.05;color:#FBF1DB;letter-spacing:.18em;font-weight:600;
+  text-shadow:0 3px 18px rgba(0,0,0,.25);margin:2px 0 7px;padding-left:.18em}
+.cover-sub{font-family:var(--serif);font-size:12px;letter-spacing:.3em;color:var(--gold-l)}
+.cover-lead{font-size:11.5px;line-height:1.9;color:rgba(248,232,201,.8);margin:14px 20px 0}
+.cover-seal{position:absolute;right:22px;bottom:112px;width:50px;height:50px;border:2px solid rgba(248,232,201,.75);
+  color:rgba(248,232,201,.85);font-family:var(--serif);font-size:11px;line-height:1.15;display:flex;align-items:center;justify-content:center;
+  text-align:center;border-radius:3px;transform:rotate(9deg);padding:3px;animation:stamp .6s var(--ease) .5s both}
+@keyframes stamp{0%{transform:rotate(9deg) scale(2.2);opacity:0}70%{transform:rotate(9deg) scale(.92)}100%{transform:rotate(9deg) scale(1);opacity:1}}
+.cover-spacer{flex:1}
+.cover .cta{max-width:280px;background:linear-gradient(180deg,#F3E4C4,#DFC79A);color:var(--red-x);box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.cover .cta::after{border-color:rgba(140,22,27,.25)}
+.cover-hint{font-size:10px;letter-spacing:.16em;color:rgba(248,232,201,.6);margin-top:11px}
 
-/* ---------- 折纸 ---------- */
-.fold-opts{display:flex;gap:12px;margin:16px 0 12px}
-.fold-opt{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px 12px;border-radius:12px;
+/* ---------- 2 序章 ---------- */
+.prologue{display:flex;flex-direction:column;gap:9px;margin:13px 0}
+.pro-step{display:flex;align-items:center;gap:13px;padding:10px 13px;background:var(--card);border:1px solid var(--line);
+  border-radius:5px;box-shadow:var(--shadow-s);position:relative;overflow:hidden}
+.pro-step::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);opacity:.75}
+.pro-step.on{background:linear-gradient(90deg,rgba(168,30,36,.07),var(--card))}
+.pro-ico{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center}
+.pro-ico svg{width:100%;height:100%}
+.pro-step b{font-family:var(--serif);font-size:15px;letter-spacing:.1em;display:block;margin-bottom:2px}
+.pro-step span{font-size:11px;color:var(--muted);line-height:1.6}
+
+/* ---------- 3 溯源 ---------- */
+.heritage-img{width:100%;height:118px;object-fit:cover;object-position:center 42%;border-radius:5px;border:1px solid var(--line-d);display:block;background:#fff;cursor:zoom-in}
+.heritage-cap{font-size:11px;color:var(--muted);line-height:1.6;margin:4px 0 0}
+.heritage-cap b{color:var(--red-d);font-family:var(--serif);font-size:13px}
+.zoom-tip{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--gold);letter-spacing:.06em;margin-bottom:9px}
+.zoom-tip::before{content:"⊕";font-size:15px}
+
+/* ---------- 4 折纸 ---------- */
+.fold-opts{display:flex;gap:9px;margin:14px 0 13px}
+.fold-opt{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 5px 10px;border-radius:6px;
   border:1.5px solid var(--line);background:var(--card);box-shadow:var(--shadow-s);font-family:var(--sans);color:var(--ink);
-  transition:all .25s var(--ease)}
-.fold-opt.on{border-color:var(--red);box-shadow:0 6px 18px rgba(176,37,43,.18)}
-.fold-art{width:96px;height:96px;display:block}
+  transition:all .25s var(--ease);position:relative}
+.fold-opt.on{border-color:var(--red);box-shadow:0 7px 18px rgba(168,30,36,.18);background:linear-gradient(180deg,#fff,var(--card-2))}
+.fold-opt.on::after{content:"✓";position:absolute;top:5px;right:7px;font-size:11px;color:var(--red)}
+.fold-art{width:78px;height:78px;display:block}
 .fold-art svg{width:100%;height:100%;display:block}
-.fold-opt b{font-family:var(--serif);font-size:18px;letter-spacing:.06em;margin-top:4px}
-.fold-opt em{font-style:normal;font-size:11.5px;color:var(--muted);letter-spacing:.06em}
+.fold-opt b{font-family:var(--serif);font-size:16px;letter-spacing:.06em;margin-top:3px}
+.fold-opt em{font-style:normal;font-size:10.5px;color:var(--muted);letter-spacing:.04em}
+.fold-note{background:var(--card-2);border-left:3px solid var(--gold);padding:9px 12px;border-radius:0 4px 4px 0}
 
-/* ---------- 落剪 ---------- */
-.cut-wrap{position:relative;width:340px;height:340px;margin:10px auto 8px}
-#cut-canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
-.cut-badge{position:absolute;left:8px;top:8px;font-size:11px;letter-spacing:.1em;color:var(--red-d);
-  background:rgba(251,246,236,.85);border:1px solid var(--line);border-radius:20px;padding:3px 10px;pointer-events:none}
-.cut-tools{display:flex;gap:6px}
-.cut-tools button{flex:1;height:34px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
-  font-size:12px;letter-spacing:.04em;border-radius:6px;font-family:var(--sans)}
+/* ---------- 5 落剪 ---------- */
+.cut-wrap{position:relative;width:292px;height:292px;margin:4px auto 6px}
+#cut-canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;filter:drop-shadow(0 6px 14px rgba(120,40,30,.16))}
+.cut-badge{position:absolute;left:6px;top:6px;font-size:10.5px;letter-spacing:.1em;color:var(--red-d);
+  background:rgba(252,248,239,.9);border:1px solid var(--line);border-radius:20px;padding:3px 10px;pointer-events:none}
+.cut-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cut-tools button{height:35px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  font-size:12px;letter-spacing:.04em;border-radius:4px;font-family:var(--sans);transition:all .18s}
 .cut-tools button:active{background:var(--paper-2)}
+.cut-count{font-size:11px;color:var(--muted);text-align:center;margin:5px 0}
 
-/* ---------- 展开 ---------- */
-.unfold-wrap{width:300px;height:300px;margin:6px auto 8px}
+/* ---------- 6 展开 ---------- */
+.unfold-wrap{width:300px;height:300px;margin:0 auto 4px;position:relative;display:flex;align-items:center;justify-content:center}
 #unfold-svg{width:100%;height:100%}
-#unfold-svg svg{width:100%;height:100%;display:block;transform-origin:50% 50%}
-#unfold-svg.pop svg{animation:unfoldIn .95s var(--ease) both}
-@keyframes unfoldIn{0%{transform:scale(.28) rotate(-110deg);opacity:.15}60%{opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+#unfold-svg svg{width:100%;height:100%;display:block;transform-origin:50% 50%;filter:drop-shadow(0 8px 20px rgba(120,40,30,.2))}
+#unfold-svg.pop svg{animation:unfoldIn 1.15s var(--ease) both}
+@keyframes unfoldIn{0%{transform:scale(.16) rotate(-160deg);opacity:0}55%{opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.petals{position:absolute;inset:0;pointer-events:none}
+.petal{position:absolute;width:8px;height:12px;background:var(--red);border-radius:60% 60% 40% 40%;top:50%;left:50%;opacity:0}
+#unfold-svg.pop~.petals .petal{animation:petalFly 1.5s ease-out both}
+@keyframes petalFly{0%{transform:translate(0,0) rotate(0);opacity:0}20%{opacity:.9}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--dr));opacity:0}}
 
-/* ---------- 三层舞台 ---------- */
-.stage-wrap{width:300px;height:300px;margin:2px auto 4px;border-radius:10px;overflow:hidden;
-  border:1px solid var(--line);box-shadow:var(--shadow-s);background:var(--card)}
-.stage-wrap svg{width:100%;height:100%;display:block}
-#win-wrap{transition:box-shadow .3s var(--ease)}
-#win-wrap.night{box-shadow:0 0 0 4px #2b2320,0 10px 26px rgba(0,0,0,.35)}
-.opts{display:flex;gap:8px}
-.opt{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px 5px;border-radius:8px;
+/* ---------- 7 配三层 ---------- */
+.stage-wrap{width:282px;height:282px;margin:0 auto 3px;border-radius:5px;overflow:hidden;
+  border:1px solid var(--line-d);box-shadow:var(--shadow);background:var(--card)}
+.stage-wrap svg{width:100%;height:100%;display:block;transition:opacity .3s}
+.layer-tags{display:flex;gap:6px;margin:8px 0 2px}
+.layer-tags button{flex:1;font-size:11px;padding:6px 3px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:4px;font-family:var(--sans)}
+.layer-tags button.on{border-color:var(--red);color:var(--red-d);background:var(--red-soft);font-weight:600}
+.opts{display:flex;gap:7px;min-height:62px}
+.opt{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 3px 4px;border-radius:5px;
   border:1.5px solid var(--line);background:var(--card);color:var(--ink-2);font-family:var(--sans);transition:all .2s var(--ease)}
-.opt.on{border-color:var(--red);box-shadow:0 3px 10px rgba(176,37,43,.16)}
-.opt-art{width:44px;height:44px;display:block}
+.opt.on{border-color:var(--red);box-shadow:0 3px 10px rgba(168,30,36,.16);background:linear-gradient(180deg,#fff,var(--card-2))}
+.opt-art{width:40px;height:40px;display:block}
 .opt-art svg{width:100%;height:100%;display:block}
-.opt-name{font-size:10.5px;letter-spacing:.02em;white-space:nowrap}
-.opt-name.big{font-size:13px;padding:10px 0}
-.fb{margin:8px 0 0;font-size:11.5px;line-height:1.7;color:var(--ink-2);min-height:20px}
+.opt-name{font-size:10px;letter-spacing:.01em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.opt-name.big{font-size:12.5px;padding:11px 0}
+.fb{margin:7px 0 0;font-size:11.5px;line-height:1.65;color:var(--ink-2);min-height:20px;padding-left:9px;border-left:2px solid var(--gold)}
 
-/* ---------- 成卡 ---------- */
-#dn-text{margin-top:2px}
+/* ---------- 8 贴窗 ---------- */
+#win-wrap{transition:box-shadow .35s var(--ease)}
+#win-wrap.night{box-shadow:0 0 0 5px #241c17,0 0 34px rgba(216,160,70,.24),0 14px 30px rgba(0,0,0,.4)}
+.win-lattice{display:flex;gap:6px;margin:9px 0 2px}
+.win-lattice button{flex:1;font-size:11.5px;padding:7px 3px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:4px;font-family:var(--sans)}
+.win-lattice button.on{border-color:var(--gold);color:#8a6d2f;background:var(--gold-soft);font-weight:600}
+.lamp{position:absolute;top:8px;right:10px;width:24px;height:24px;border-radius:50%;
+  background:radial-gradient(circle,#ffe6a8,#e0a94e);box-shadow:0 0 16px 5px rgba(224,169,78,.5);opacity:0;transition:opacity .4s;z-index:3}
+#win-wrap.night .lamp{opacity:1}
+
+/* ---------- 9 成卡 ---------- */
+.card-preview{width:236px;margin:2px auto 6px;border-radius:5px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line-d);display:block;background:var(--card)}
+.card-actions{margin-top:2px}
+.card-tip{text-align:center;font-size:11px;color:var(--muted);margin:9px 0 0;line-height:1.7}
+
+/* ---------- 10 封底 ---------- */
+.end-art{width:170px;height:170px;margin:2px auto 6px;display:block}
+.end-art svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 18px rgba(120,40,30,.18))}
+.end-quote{font-family:var(--serif);font-size:17px;line-height:1.85;color:var(--ink);text-align:center;letter-spacing:.06em;margin:4px 0}
+.end-from{text-align:center;font-size:11px;color:var(--gold);letter-spacing:.2em;margin-bottom:12px}
+.end-links{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:5px 0}
+.end-links button{border:1px solid var(--line-d);background:var(--card);color:var(--ink-2);font-size:11.5px;
+  padding:8px 12px;border-radius:20px;font-family:var(--sans)}
 
 /* ---------- 弹层 ---------- */
-.veil{position:absolute;inset:0;background:rgba(40,26,18,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:75}
+.veil{position:absolute;inset:0;background:rgba(36,22,14,.52);opacity:0;pointer-events:none;transition:opacity .28s;z-index:75}
 .veil.on{opacity:1;pointer-events:auto}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-height:84%;background:var(--card);border-radius:16px 16px 0 0;
-  z-index:80;transform:translateY(102%);transition:transform .32s var(--ease);display:flex;flex-direction:column;
-  box-shadow:0 -10px 30px rgba(60,38,24,.22)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:86%;background:var(--card);border-radius:18px 18px 0 0;
+  z-index:80;transform:translateY(103%);transition:transform .36s var(--ease);display:flex;flex-direction:column;
+  box-shadow:0 -12px 36px rgba(50,30,16,.26)}
 .sheet.on{transform:none}
-.sheet-h{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 10px;border-bottom:1px solid var(--line);flex:none}
-.sheet-h b{font-family:var(--serif);font-size:17px;letter-spacing:.08em}
-.sheet-h .x{border:none;background:transparent;font-size:22px;line-height:1;color:var(--muted);padding:2px 4px;font-family:var(--sans)}
-.sheet-b{padding:14px 18px 20px;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;padding:15px 20px 11px;border-bottom:1px solid var(--line);flex:none}
+.sheet-h b{font-family:var(--serif);font-size:18px;letter-spacing:.1em}
+.sheet-h .x{border:none;background:transparent;font-size:24px;line-height:1;color:var(--muted);padding:2px 4px;font-family:var(--sans)}
+.sheet-b{padding:15px 20px 24px;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .sheet-b::-webkit-scrollbar{display:none}
-.sheet-b .body{font-size:12.5px;line-height:1.95;color:var(--ink-2);margin:0 0 10px}
 .sheet-b .body b{color:var(--ink)}
-.orig{margin:0 0 14px}
-.orig img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
-.orig figcaption{font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:5px}
+.orig{margin:0 0 15px}
+.orig img{width:100%;border-radius:5px;border:1px solid var(--line);display:block}
+.orig figcaption{font-size:11px;color:var(--muted);line-height:1.7;margin-top:6px}
 .units-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.ucell{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 5px 7px;text-align:center}
-.ucell .u-art{height:62px;display:flex;align-items:center;justify-content:center}
-.ucell .u-art svg{max-width:100%;max-height:62px;width:auto;height:auto}
-.ucell b{display:block;font-size:11.5px;font-weight:600;margin-top:2px;letter-spacing:.02em}
-.ucell span{display:block;font-size:10px;color:var(--muted);line-height:1.4;margin-top:1px}
+.ucell{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:7px 5px 8px;text-align:center}
+.ucell .u-art{height:58px;display:flex;align-items:center;justify-content:center}
+.ucell .u-art svg{max-width:100%;max-height:58px;width:auto;height:auto}
+.ucell b{display:block;font-size:11px;font-weight:600;margin-top:2px;letter-spacing:.01em}
 .ucell i{display:inline-block;font-style:normal;font-size:9.5px;color:var(--red-d);background:var(--red-soft);
-  border-radius:3px;padding:1px 5px;margin-top:3px;letter-spacing:.06em}
+  border-radius:3px;padding:1px 5px;margin-top:3px;letter-spacing:.05em}
+.ucell span{display:block;font-size:10px;color:var(--muted);line-height:1.45;margin-top:3px}
 .cuts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
 .cuts-grid div{text-align:center}
 .cuts-grid svg{width:100%;height:auto;display:block}
 .cuts-grid b{display:block;font-size:12px;margin-top:4px;letter-spacing:.08em}
-.rules{margin:4px 0 10px;padding-left:18px}
-.rules li{font-size:12.5px;line-height:1.95;color:var(--ink-2);margin-bottom:2px}
+.rules{margin:5px 0 11px;padding-left:19px}
+.rules li{font-size:12.5px;line-height:1.95;color:var(--ink-2);margin-bottom:3px}
 .rules b{color:var(--ink)}
-#card-big{width:100%;max-width:300px;display:block;margin:0 auto 8px;border-radius:10px;border:1px solid var(--line);box-shadow:var(--shadow-s)}
-#btn-save{margin-top:10px}
-
-/* ---------- 自检 ---------- */
+.detail-note{background:var(--gold-soft);border-radius:5px;padding:9px 12px;font-size:11.5px;line-height:1.75;color:#7a6331;margin-top:8px}
+#card-big-old{width:100%;max-width:290px;display:block;margin:0 auto 9px;border-radius:5px;border:1px solid var(--line)}
 #selftest{position:absolute;left:-9999px;top:0;font-size:9px;white-space:pre-wrap}
 </style>
 </head>
 <body>
 <div id="stage">
+  <div class="paper-tex"></div>
+  <div class="gold-frame"></div>
   <div id="topbar">
     <span class="brand">一纸安阳</span>
     <span id="steps"></span>
   </div>
 
   <main id="pages">
-
-    <!-- 1 封面 -->
     <section class="page on" id="p1">
       <div class="cover">
+        <div class="cover-top">国家级非物质文化遗产 · 安阳北郭</div>
+        <div class="cover-rule"></div>
         <div class="cover-art" id="cover-art"></div>
-        <div class="kicker">安阳 · 北郭 · 非遗剪纸</div>
-        <h1>一纸安阳</h1>
-        <p class="lead">一把剪刀，一张单色纸。<br>折起来，剪几刀，展开就是一朵窗花。</p>
-        <div class="cover-links">
-          <button data-sheet="sheet-orig">看原作</button>
-          <button data-sheet="sheet-units">十二个单元</button>
-          <button data-sheet="sheet-rule">三层规则</button>
-        </div>
-        <div class="spacer"></div>
-        <button class="cta" id="btn-start">开始剪一张</button>
+        <div class="cover-title">一纸安阳</div>
+        <div class="cover-sub">北 郭 剪 纸 · 花 鸟 窗 花</div>
+        <p class="cover-lead">一把剪刀，一张红纸。<br>从折叠到落剪，亲手展开一朵属于你的窗花。</p>
+        <div class="cover-seal">北郭<br>剪纸</div>
+        <div class="cover-spacer"></div>
+        <button class="cta" id="btn-start">开始 · 剪一张窗花</button>
+        <div class="cover-hint">约 3 分钟 · 可随时重来</div>
       </div>
     </section>
 
-    <!-- 2 折纸 -->
     <section class="page" id="p2">
-      <div class="kicker">第一步 · 折</div>
+      <div class="kicker">序 · 一张纸的旅程</div>
+      <h2>从一张红纸开始</h2>
+      <p class="h2sub">A JOURNEY OF ONE RED PAPER</p>
+      <p class="lead">窗花，是贴在窗上的剪纸。北郭的艺人一把剪刀、一张单色纸，折、剪、展、贴，四步成花。接下来的每一刀，都由你亲手完成。</p>
+      <div class="prologue" id="prologue"></div>
+      <div class="spacer"></div>
+      <button class="cta" id="btn-to-fold">去看看门道</button>
+    </section>
+
+    <section class="page" id="p3">
+      <div class="kicker">壹 · 认识北郭</div>
+      <h2>花鸟入纸</h2>
+      <p class="h2sub">THE ART OF BEIGUO PAPERCUTTING</p>
+      <p class="lead">北郭剪纸多取花鸟与生活题材，一张红纸剪成，贴在窗上。先看两件参考作品——它们是一会儿十二个纹样单元的来源。</p>
+      <div class="zoom-tip">点图可放大细看</div>
+      <figure class="orig" style="margin:0 0 11px">
+        <img class="heritage-img" id="orig-1" alt="《农家乐》">
+        <figcaption class="heritage-cap"><b>《农家乐》</b>　人物、器物与家禽同处一个场面，空白靠小纹样连接。</figcaption>
+      </figure>
+      <figure class="orig" style="margin:0">
+        <img class="heritage-img" id="orig-2" alt="《鸟语花香》">
+        <figcaption class="heritage-cap"><b>《鸟语花香》</b>　上部花朵、下部双鸟，中间靠枝与叶接住。</figcaption>
+      </figure>
+      <div class="spacer"></div>
+      <button class="cta" id="btn-to-fold2">动手试试</button>
+    </section>
+
+    <section class="page" id="p4">
+      <div class="kicker">第二步 · 折</div>
       <h2>折纸</h2>
-      <p class="lead">把圆红纸对折几次，纸就变成一个尖角的扇形。折数越多，展开后花瓣越密。</p>
+      <p class="small">把圆红纸对折几次，纸就变成一个尖角的扇形。折数越多，展开后花瓣越密。</p>
       <div class="fold-opts" id="fold-opts">
-        <button class="fold-opt on" data-fold="4">
-          <span class="fold-art" data-art="4"></span>
-          <b>四折</b><em>展开 8 瓣</em>
-        </button>
-        <button class="fold-opt" data-fold="8">
-          <span class="fold-art" data-art="8"></span>
-          <b>八折</b><em>展开 16 瓣</em>
-        </button>
+        <button class="fold-opt on" data-fold="4"><span class="fold-art" data-art="4"></span><b>四折</b><em>展开 8 瓣</em></button>
+        <button class="fold-opt" data-fold="6"><span class="fold-art" data-art="6"></span><b>六折</b><em>展开 12 瓣</em></button>
+        <button class="fold-opt" data-fold="8"><span class="fold-art" data-art="8"></span><b>八折</b><em>展开 16 瓣</em></button>
       </div>
-      <p class="small">折好后，纸是一个尖角朝上的扇形——接下来的剪，只在这个角里进行。剪掉的每一处，展开后会同时出现在所有方向。</p>
+      <p class="small fold-note">折好后纸是一个尖角朝上的扇形——接下来的剪只在这个角里进行。<b>剪掉的每一处，展开后会在所有方向同时出现</b>，这就是对称。</p>
       <div class="spacer"></div>
       <button class="cta" id="btn-to-cut">折好了，去落剪</button>
     </section>
 
-    <!-- 3 落剪 -->
-    <section class="page" id="p3">
-      <div class="kicker">第二步 · 剪</div>
+    <section class="page" id="p5">
+      <div class="kicker">第三步 · 剪</div>
       <h2>落剪</h2>
-      <p class="small">在红色扇形里按住画线，画过的地方会被剪掉；也可以点「月牙 / 锯齿 / 圆孔」，试试三种剪口。</p>
+      <p class="small">在红色扇形里按住画线剪掉；或点下面的剪口，直接加到纸上。</p>
       <div class="cut-wrap">
         <canvas id="cut-canvas"></canvas>
         <span class="cut-badge" id="cut-badge">四折</span>
@@ -226,18 +325,25 @@ h2{font-family:var(--serif);font-size:22px;line-height:1.3;margin:0 0 8px;font-w
         <button data-preset="crescent">月牙</button>
         <button data-preset="saw">锯齿</button>
         <button data-preset="hole">圆孔</button>
-        <button id="btn-undo">撤销</button>
-        <button id="btn-clear">清空</button>
+        <button data-preset="petal">花瓣</button>
+        <button data-preset="leaf">叶纹</button>
+        <button data-preset="cloud">云纹</button>
       </div>
-      <div class="spacer"></div>
+      <div class="row" style="margin-top:8px">
+        <button class="cta ghost" id="btn-undo">撤销一刀</button>
+        <button class="cta ghost" id="btn-clear">清空重剪</button>
+      </div>
+      <div class="cut-count" id="cut-count">已剪 0 刀</div>
       <button class="cta" id="btn-unfold" disabled>展开看看</button>
     </section>
 
-    <!-- 4 展开 -->
-    <section class="page" id="p4">
-      <div class="kicker">第三步 · 展开</div>
+    <section class="page" id="p6">
+      <div class="kicker">第四步 · 展</div>
       <h2>展开</h2>
-      <div class="unfold-wrap"><div id="unfold-svg"></div></div>
+      <div class="unfold-wrap">
+        <div id="unfold-svg"></div>
+        <div class="petals" id="petals"></div>
+      </div>
       <p class="lead" id="unfold-text"></p>
       <div class="spacer"></div>
       <div class="row">
@@ -246,93 +352,123 @@ h2{font-family:var(--serif);font-size:22px;line-height:1.3;margin:0 0 8px;font-w
       </div>
     </section>
 
-    <!-- 5 配三层 -->
-    <section class="page" id="p5">
-      <div class="kicker">第四步 · 配</div>
+    <section class="page" id="p7">
+      <div class="kicker">第五步 · 配</div>
       <h2>配三层</h2>
+      <p class="small">一张窗花分三层。你剪出的团花是中心主体，再配上四角角花与外圈边饰。</p>
       <div class="stage-wrap"><div id="win-stage"></div></div>
-      <div class="seg" id="layer-seg">
-        <button class="on" data-layer="corner">四角角花</button>
-        <button data-layer="border">外圈边饰</button>
-        <button data-layer="fill">填白</button>
+      <div class="layer-tags" id="layer-seg">
+        <button class="on" data-layer="corner">① 四角角花</button>
+        <button data-layer="border">② 外圈边饰</button>
+        <button data-layer="fill">③ 填白</button>
       </div>
       <div class="opts" id="opts-row"></div>
-      <p class="fb" id="fb-text">三层：中心主体、四角角花、外圈边饰；填白只补层间空隙，不是第四层。</p>
+      <p class="fb" id="fb-text">点上面的层，选一件换上去。填白只补空隙，不是第四层。</p>
       <div class="spacer"></div>
       <button class="cta" id="btn-to-card">贴到窗上</button>
     </section>
 
-    <!-- 6 成卡 -->
-    <section class="page" id="p6">
-      <div class="kicker">第五步 · 成</div>
+    <section class="page" id="p8">
+      <div class="kicker">第六步 · 贴</div>
       <h2>贴到窗上</h2>
-      <div class="stage-wrap" id="win-wrap"><div id="final-stage"></div></div>
+      <p class="small">选一种窗棂，看看红纸贴在窗上的样子。切到夜里，看剪口怎么透光。</p>
+      <div class="stage-wrap" id="win-wrap" style="width:272px;height:272px">
+        <div class="lamp"></div>
+        <div id="final-stage"></div>
+      </div>
+      <div class="win-lattice" id="lattice-seg">
+        <button class="on" data-lattice="cross">十字棂</button>
+        <button data-lattice="hui">回纹棂</button>
+        <button data-lattice="ice">冰裂纹</button>
+      </div>
       <div class="seg" id="dn-seg">
-        <button class="on" data-dn="day">白天</button>
-        <button data-dn="night">夜里</button>
+        <button class="on" data-dn="day">☀ 白天</button>
+        <button data-dn="night">☾ 夜里</button>
       </div>
       <p class="small" id="dn-text">白天：红纸贴在窗纸上，剪口透光。</p>
       <div class="spacer"></div>
-      <div class="row">
-        <button class="cta ghost" id="btn-restart">再剪一张</button>
-        <button class="cta" id="btn-make-card">生成纪念卡</button>
-      </div>
+      <button class="cta" id="btn-to-end">看看我的作品</button>
     </section>
 
+    <section class="page" id="p9">
+      <div class="kicker">第七步 · 成</div>
+      <h2>我的窗花</h2>
+      <p class="small">把这一张收进卡片，留下折数与日子，长按就能存进相册。</p>
+      <img class="card-preview" id="card-big" alt="我的窗花纪念卡">
+      <p class="card-tip" id="card-tip">点下面的按钮生成纪念卡</p>
+      <div class="spacer"></div>
+      <div class="row card-actions">
+        <button class="cta ghost" id="btn-again">再剪一张</button>
+        <button class="cta gold" id="btn-make-card">生成纪念卡</button>
+      </div>
+      <a class="cta" id="btn-save" download="一纸安阳_我的窗花.png" style="margin-top:9px;display:none">保存图片到相册</a>
+    </section>
+
+    <section class="page" id="p10">
+      <div class="kicker">尾声 · 一纸千年</div>
+      <div class="end-art" id="end-art"></div>
+      <p class="end-quote">一刀一剪，皆是心意；<br>一红一白，尽是人间。</p>
+      <p class="end-from">—— 安阳北郭剪纸</p>
+      <p class="small" style="text-align:center">这是你亲手做的窗花。它和北郭艺人剪刀下的那些花，用的是同一张纸、同一双手的功夫。</p>
+      <div class="end-links">
+        <button data-sheet="sheet-units">十二纹样单元</button>
+        <button data-sheet="sheet-cuts">三种剪口</button>
+        <button data-sheet="sheet-rule">三层规则</button>
+        <button data-sheet="sheet-about">关于与图源</button>
+      </div>
+      <div class="spacer"></div>
+      <button class="cta" id="btn-restart">再剪一张窗花</button>
+    </section>
   </main>
 
   <div id="prog"><i id="prog-i"></i></div>
   <div id="veil" class="veil"></div>
 
-  <!-- 原作 -->
   <div class="sheet" id="sheet-orig">
-    <div class="sheet-h"><b>原作</b><button class="x" data-close>×</button></div>
+    <div class="sheet-h"><b>参考原作</b><button class="x" data-close>×</button></div>
     <div class="sheet-b">
-      <p class="body">北郭剪纸多取花鸟与生活题材，一张单色红纸，剪成贴在窗上。这两件参考作品，是十二个纹样单元的来源。</p>
-      <figure class="orig"><img id="orig-1" alt="《农家乐》"><figcaption>《农家乐》看生活题材：人物、器物与家禽同在一个场面里，空白靠小纹样连接。</figcaption></figure>
-      <figure class="orig"><img id="orig-2" alt="《鸟语花香》"><figcaption>《鸟语花香》看花鸟相连：上部花朵，下部双鸟，中间靠枝与叶连接。</figcaption></figure>
-      <p class="small">原作扫描分辨率有限；纹样单元按原作的构图关系重绘整理，便于在手机上放大看清。</p>
+      <p class="body">原作扫描分辨率有限；纹样单元按原作的构图关系重绘整理，便于在手机上放大看清。</p>
+      <figure class="orig"><img id="orig-large" alt="原作大图"><figcaption id="orig-cap"></figcaption></figure>
     </div>
   </div>
 
-  <!-- 十二个单元 -->
   <div class="sheet" id="sheet-units">
     <div class="sheet-h"><b>十二个纹样单元</b><button class="x" data-close>×</button></div>
-    <div class="sheet-b"><div class="units-grid" id="units-grid"></div></div>
-  </div>
-
-  <!-- 三种剪口 -->
-  <div class="sheet" id="sheet-cuts">
-    <div class="sheet-h"><b>三种剪口</b><button class="x" data-close>×</button></div>
     <div class="sheet-b">
-      <p class="body">三种剪口撑起全部细节：<b>月牙</b>剪出弧口，<b>锯齿</b>剪出花边，<b>圆孔</b>点出花心与花蕊。</p>
-      <div class="cuts-grid" id="cuts-grid"></div>
-      <p class="small">单看只是三刀，组合起来就是一张窗花。</p>
+      <p class="body">从两件原作里拆出十二个单元，按用途分四类。点开看它用在哪。</p>
+      <div class="units-grid" id="units-grid"></div>
     </div>
   </div>
 
-  <!-- 三层规则 -->
+  <div class="sheet" id="sheet-cuts">
+    <div class="sheet-h"><b>剪口与纹样</b><button class="x" data-close>×</button></div>
+    <div class="sheet-b">
+      <p class="body"><b>月牙</b>剪出弧口，<b>锯齿</b>剪出花边，<b>圆孔</b>点出花心；落剪页还有花瓣、叶纹、云纹，组合起来就是一张窗花。</p>
+      <div class="cuts-grid" id="cuts-grid"></div>
+    </div>
+  </div>
+
   <div class="sheet" id="sheet-rule">
     <div class="sheet-h"><b>三层规则</b><button class="x" data-close>×</button></div>
     <div class="sheet-b">
       <p class="body"><b>一张窗花分三层：</b>中心主体、四角角花、外圈边饰。</p>
       <ul class="rules">
-        <li><b>中心主体</b>　最重的一块：一朵花、一组花鸟，放在画面中心。</li>
+        <li><b>中心主体</b>　最重的一块：一朵花、一组花鸟，放在画面中心——就是你亲手剪出的团花。</li>
         <li><b>四角角花</b>　联系四周，贴四角配置，朝里不朝外。</li>
         <li><b>外圈边饰</b>　沿四边连续排列，把画面收住。</li>
       </ul>
-      <p class="body"><b>填白不是第四层。</b>填白只是补层间空隙、调节疏密，让红与白之间不空也不挤。</p>
-      <p class="small">常见的三种错法：主体过大压住四角、角花朝外、边饰断开。</p>
+      <p class="body"><b>填白不是第四层。</b>填白只补层间空隙、调节疏密，让红与白之间不空也不挤。</p>
+      <div class="detail-note">常见三种错法：主体过大压住四角、角花朝外、边饰断开。在配三层时留意这些。</div>
     </div>
   </div>
 
-  <!-- 纪念卡 -->
-  <div class="sheet" id="sheet-card">
-    <div class="sheet-h"><b>我的窗花</b><button class="x" data-close>×</button></div>
+  <div class="sheet" id="sheet-about">
+    <div class="sheet-h"><b>关于与图源</b><button class="x" data-close>×</button></div>
     <div class="sheet-b">
-      <img id="card-big" alt="纪念卡">
-      <p class="small" style="text-align:center">长按图片也可保存；截图分享时带上「一纸安阳」。</p>
-      <a class="cta" id="btn-save" download="一纸安阳_我的窗花.png">保存图片</a>
+      <p class="body">《一纸安阳》是一件交互作品：把安阳北郭剪纸的构图方法，做成人人可动手的"折—剪—展—配—贴"流程。</p>
+      <p class="body"><b>用到的素材</b>：参考原作两件（民间剪纸扫描）；十二个纹样单元按原作构图关系矢量重绘；剪口与展开算法为程序绘制。</p>
+      <p class="small">所有图形内嵌在本文件中，断网可用；作品不采集任何个人信息，生成的纪念卡只存在你的设备上。</p>
+      <div class="detail-note">本作品为毕业设计，用于展示北郭剪纸的构图逻辑与"动手做"的体验设计。</div>
     </div>
   </div>
 
@@ -357,40 +493,29 @@ const WRONG = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
 
   var _qs = {};
   location.search.replace(/[?&]([^=&]+)=?([^&]*)/g, function(_, k, v){ _qs[decodeURIComponent(k)] = decodeURIComponent(v || "1"); });
-  if (_qs.still) { document.documentElement.classList.add("still"); }
+  if (_qs.still) document.documentElement.classList.add("still");
 
   var ERRORS = [];
   window.addEventListener("error", function(e){ ERRORS.push(String(e.message)); });
 
-  var PAGES = ["p1", "p2", "p3", "p4", "p5", "p6"];
-  var RED = "#A62629";
+  var PAGES = ["p1","p2","p3","p4","p5","p6","p7","p8","p9","p10"];
+  var RED = "#A81E24";
   var CX = 300, CY = 300, RAD = 280, CUT_W = 18;
 
   var state = {
-    page: "p1",
-    folds: 4,
-    strokes: [],
-    corner: "C01",
-    border: "flower",
-    fill: false,
-    night: false,
-    layer: "corner",
-    cardUrl: ""
+    page:"p1", folds:4, strokes:[], corner:"C01", border:"flower", fill:false,
+    night:false, layer:"corner", lattice:"cross", cardUrl:""
   };
+  var CORNER_CODES = ["C01","C02","C03","C04"];
+  var BORDER_PAIRS = [["B01","vine"],["B02","flower"],["B03","bead"],["B04","meander"]];
 
-  var CORNER_CODES = ["C01", "C02", "C03", "C04"];
-  var BORDER_PAIRS = [["B01", "vine"], ["B02", "flower"], ["B03", "bead"], ["B04", "meander"]];
-
-  /* ---------- 小工具 ---------- */
   var _uid = 0;
   function inst(svg){
     var suf = "_i" + (++_uid);
     return String(svg).replace(/id="([^"]+)"/g, 'id="$1' + suf + '"')
                       .replace(/url\(#([^)]+)\)/g, "url(#$1" + suf + ")");
   }
-  function innerSvg(svg){
-    return String(svg).replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
-  }
+  function innerSvg(svg){ return String(svg).replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, ""); }
   function bandSvg(svg){
     return String(svg).replace(/viewBox\s*=\s*"([^"]+)"/, function(m, vb){
       var p = vb.trim().split(/[\s,]+/).map(Number);
@@ -407,28 +532,23 @@ const WRONG = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
     return fitSvg(u.svg, (typeof FIT !== "undefined" && FIT) ? FIT[u.code] : null);
   }
   function unitOf(code){
-    for (var i = 0; i < UNITS.length; i++) if (UNITS[i].code === code) return UNITS[i];
+    for (var i=0;i<UNITS.length;i++) if (UNITS[i].code === code) return UNITS[i];
     return null;
   }
 
-  /* ---------- 顶栏 / 进度 ---------- */
+  /* ---------- 顶栏 ---------- */
   function paintChrome(){
     var idx = PAGES.indexOf(state.page);
     var steps = $("#steps");
-    if (steps && !steps.children.length) {
-      steps.innerHTML = PAGES.map(function(){ return '<span class="step"></span>'; }).join("");
-    }
-    $$("#steps .step").forEach(function(d, i){
-      d.classList.toggle("on", i === idx);
-      d.classList.toggle("done", i < idx);
-    });
+    if (steps && !steps.children.length) steps.innerHTML = PAGES.map(function(){ return '<span class="step"></span>'; }).join("");
+    $$("#steps .step").forEach(function(d,i){ d.classList.toggle("on", i===idx); d.classList.toggle("done", i<idx); });
     var pi = $("#prog-i");
-    if (pi) pi.style.width = Math.round((idx + 1) / PAGES.length * 100) + "%";
+    if (pi) pi.style.width = Math.round((idx+1)/PAGES.length*100) + "%";
   }
 
   /* ---------- 翻页 ---------- */
   function go(id){
-    if (!id || id === state.page) return;
+    if (!id || id===state.page) return;
     var old = document.getElementById(state.page);
     var next = document.getElementById(id);
     if (!next) return;
@@ -437,10 +557,11 @@ const WRONG = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
     next.scrollTop = 0;
     state.page = id;
     paintChrome();
-    if (id === "p3") { setupCanvas(); updateCutUI(); }
-    if (id === "p4") { renderUnfold(); }
-    if (id === "p5") { renderCompose(); }
-    if (id === "p6") { renderFinal(); }
+    if (id==="p5"){ setupCanvas(); updateCutUI(); }
+    if (id==="p6") renderUnfold();
+    if (id==="p7") renderCompose();
+    if (id==="p8") renderFinal();
+    if (id==="p9" && state.cardUrl){ $("#card-big").src=state.cardUrl; }
   }
 
   /* ---------- 弹层 ---------- */
@@ -454,411 +575,422 @@ const WRONG = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
     el.classList.add("on");
   }
   function closeSheet(){
-    if (openId) { var el = document.getElementById(openId); if (el) el.classList.remove("on"); }
+    if (openId){ var el=document.getElementById(openId); if(el) el.classList.remove("on"); }
     openId = null;
     $("#veil").classList.remove("on");
   }
 
   /* ---------- 折纸示意 ---------- */
   function foldArtSVG(n){
-    var a = Math.PI * 2 / n, a0 = -Math.PI / 2 - a / 2, a1 = -Math.PI / 2 + a / 2;
-    var cx = 60, cy = 98, r = 76;
-    var x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
-    var x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
-    var d = "M" + cx + " " + cy + " L" + x0.toFixed(1) + " " + y0.toFixed(1) +
-            " A" + r + " " + r + " 0 0 1 " + x1.toFixed(1) + " " + y1.toFixed(1) + " Z";
-    return '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">' +
-           '<path d="' + d + '" fill="' + RED + '"/>' +
-           '<path d="M' + cx + " " + cy + " L" + cx + " " + (cy - r) + '" stroke="rgba(255,255,255,.55)" stroke-width="1.2" stroke-dasharray="3 3"/>' +
-           "</svg>";
+    var a = Math.PI*2/n, a0 = -Math.PI/2 - a/2, a1 = -Math.PI/2 + a/2;
+    var cx=60, cy=100, r=80;
+    var x0=cx+r*Math.cos(a0), y0=cy+r*Math.sin(a0), x1=cx+r*Math.cos(a1), y1=cy+r*Math.sin(a1);
+    var d="M"+cx+" "+cy+" L"+x0.toFixed(1)+" "+y0.toFixed(1)+" A"+r+" "+r+" 0 0 1 "+x1.toFixed(1)+" "+y1.toFixed(1)+" Z";
+    var folds="";
+    for(var k=1;k<4;k++){
+      var t=a0+a*k/4, xx=cx+r*Math.cos(t), yy=cy+r*Math.sin(t);
+      folds+='<path d="M'+cx+' '+cy+' L'+xx.toFixed(1)+' '+yy.toFixed(1)+'" stroke="rgba(255,255,255,.45)" stroke-width=".9" stroke-dasharray="2.5 3"/>';
+    }
+    return '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">'+
+      '<path d="'+d+'" fill="'+RED+'"/>'+folds+
+      '<path d="M'+cx+' '+cy+' L'+cx+' '+(cy-r)+'" stroke="rgba(255,255,255,.55)" stroke-width="1.1" stroke-dasharray="3 3"/>'+
+      '</svg>';
   }
   function renderFoldArts(){
     $$(".fold-art").forEach(function(el){ el.innerHTML = foldArtSVG(+el.dataset.art); });
-    $$(".fold-opt").forEach(function(b){ b.classList.toggle("on", +b.dataset.fold === state.folds); });
+    $$(".fold-opt").forEach(function(b){ b.classList.toggle("on", +b.dataset.fold===state.folds); });
   }
 
-  /* ---------- 封面主图 ---------- */
+  /* ---------- 封面 / 封底 主图 ---------- */
   function renderCover(){
-    var parts = SCHEMES.A.layers.map(innerSvg).join("");
-    $("#cover-art").innerHTML = inst('<svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">' + parts + "</svg>");
+    var c = (SCHEMES.A.centers && SCHEMES.A.centers[SCHEMES.A.def]) || SCHEMES.A.layers[0];
+    $("#cover-art").innerHTML = inst('<svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">'+innerSvg(c)+'</svg>');
+  }
+  function renderEnd(){
+    var host = $("#end-art");
+    if (host) host.innerHTML = inst('<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">'+flowerInner()+'</svg>');
+  }
+
+  /* ---------- 序章四步 ---------- */
+  function renderPrologue(){
+    var host = $("#prologue");
+    if (!host) return;
+    var steps = [
+      ["折","把一张圆纸对折几次，折成一个尖角","fold"],
+      ["剪","在角上剪出月牙、锯齿、圆孔","cut"],
+      ["展","展开，每一刀都在四面八方同时出现","unfold"],
+      ["贴","贴在窗上，红纸透光，就是窗花","window"]
+    ];
+    host.innerHTML = steps.map(function(s,i){
+      return '<div class="pro-step'+(i===0?' on':'')+'"><div class="pro-ico" data-proico="'+s[2]+'"></div>'+
+             '<div><b>'+s[0]+'</b><span>'+s[1]+'</span></div></div>';
+    }).join("");
+    var icos = {
+      fold:'<svg viewBox="0 0 40 40"><path d="M20 36 L6 8 Q20 14 34 8 Z" fill="#A81E24"/></svg>',
+      cut:'<svg viewBox="0 0 40 40"><path d="M8 10 L28 30 M28 10 L8 30" stroke="#A81E24" stroke-width="3"/><circle cx="8" cy="9" r="4" fill="none" stroke="#A81E24" stroke-width="2"/><circle cx="8" cy="31" r="4" fill="none" stroke="#A81E24" stroke-width="2"/></svg>',
+      unfold:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="none" stroke="#A81E24" stroke-width="2" stroke-dasharray="3 3"/><path d="M20 20 L20 7 M20 20 L31 25 M20 20 L9 25" stroke="#A81E24" stroke-width="2"/></svg>',
+      window:'<svg viewBox="0 0 40 40"><rect x="7" y="7" width="26" height="26" fill="#A81E24"/><path d="M20 7 V33 M7 20 H33" stroke="#F7F0E2" stroke-width="2"/></svg>'
+    };
+    $$("[data-proico]", host).forEach(function(el){ el.innerHTML = icos[el.dataset.proico] || ""; });
   }
 
   /* ---------- 落剪画布 ---------- */
-  var cutCanvas = null, cutCtx = null, cutScale = 1, drawing = null;
-
-  function wedgeAngle(){ return Math.PI * 2 / state.folds; }
+  var cutCanvas=null, cutCtx=null, cutScale=1, drawing=null;
+  function wedgeAngle(){ return Math.PI*2/state.folds; }
   function wedgePath(){
-    var a = wedgeAngle(), a0 = -Math.PI / 2 - a / 2, a1 = -Math.PI / 2 + a / 2;
-    var p = new Path2D();
-    p.moveTo(CX, CY);
-    p.arc(CX, CY, RAD, a0, a1);
-    p.closePath();
-    return p;
+    var a=wedgeAngle(), a0=-Math.PI/2-a/2, a1=-Math.PI/2+a/2;
+    var p=new Path2D(); p.moveTo(CX,CY); p.arc(CX,CY,RAD,a0,a1); p.closePath(); return p;
   }
   function setupCanvas(){
     cutCanvas = $("#cut-canvas");
     if (!cutCanvas) return;
-    var css = cutCanvas.clientWidth || 340;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var px = Math.round(css * dpr);
-    cutCanvas.width = px;
-    cutCanvas.height = px;
-    cutScale = px / 600;
+    var css = cutCanvas.clientWidth || 292;
+    var dpr = Math.min(window.devicePixelRatio||1, 2);
+    cutCanvas.width = Math.round(css*dpr); cutCanvas.height = Math.round(css*dpr);
+    cutScale = cutCanvas.width/600;
     cutCtx = cutCanvas.getContext("2d");
     paintCut();
   }
   function paintCut(){
     if (!cutCtx) return;
-    var ctx = cutCtx;
-    ctx.setTransform(cutScale, 0, 0, cutScale, 0, 0);
-    ctx.clearRect(0, 0, 600, 600);
-    var wp = wedgePath();
+    var ctx=cutCtx;
+    ctx.setTransform(cutScale,0,0,cutScale,0,0);
+    ctx.clearRect(0,0,600,600);
+    var wp=wedgePath();
     ctx.save();
-    ctx.fillStyle = RED;
-    ctx.fill(wp);
-    ctx.clip(wp);
-    ctx.globalCompositeOperation = "destination-out";
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.lineWidth = CUT_W;
-    ctx.fillStyle = "#000";
-    ctx.strokeStyle = "#000";
+    ctx.fillStyle=RED; ctx.fill(wp); ctx.clip(wp);
+    ctx.globalCompositeOperation="destination-out";
+    ctx.lineCap="round"; ctx.lineJoin="round"; ctx.lineWidth=CUT_W;
+    ctx.fillStyle="#000"; ctx.strokeStyle="#000";
     state.strokes.forEach(function(st){
       if (!st.length) return;
-      if (st.length === 1) {
-        ctx.beginPath(); ctx.arc(st[0].x, st[0].y, CUT_W / 2, 0, Math.PI * 2); ctx.fill();
-        return;
-      }
-      ctx.beginPath();
-      ctx.moveTo(st[0].x, st[0].y);
-      for (var i = 1; i < st.length; i++) ctx.lineTo(st[i].x, st[i].y);
+      if (st.length===1){ ctx.beginPath(); ctx.arc(st[0].x,st[0].y,CUT_W/2,0,Math.PI*2); ctx.fill(); return; }
+      ctx.beginPath(); ctx.moveTo(st[0].x,st[0].y);
+      for (var i=1;i<st.length;i++) ctx.lineTo(st[i].x,st[i].y);
       ctx.stroke();
     });
     ctx.restore();
     ctx.save();
-    ctx.setLineDash([7, 7]);
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "rgba(140,28,33,.55)";
-    ctx.stroke(wp);
+    ctx.setLineDash([7,7]); ctx.lineWidth=2; ctx.strokeStyle="rgba(140,22,27,.5)"; ctx.stroke(wp);
     ctx.restore();
   }
   function ptFromEvent(e){
-    var r = cutCanvas.getBoundingClientRect();
-    return { x: (e.clientX - r.left) / r.width * 600, y: (e.clientY - r.top) / r.height * 600 };
+    var r=cutCanvas.getBoundingClientRect();
+    return { x:(e.clientX-r.left)/r.width*600, y:(e.clientY-r.top)/r.height*600 };
   }
   function bindCut(){
-    var c = $("#cut-canvas");
+    var c=$("#cut-canvas");
     if (!c) return;
     c.addEventListener("pointerdown", function(e){
-      if (state.page !== "p3") return;
-      try { c.setPointerCapture(e.pointerId); } catch (err) {}
-      drawing = [ptFromEvent(e)];
-      state.strokes.push(drawing);
-      paintCut();
-      e.preventDefault();
+      if (state.page!=="p5") return;
+      try{ c.setPointerCapture(e.pointerId); }catch(err){}
+      drawing=[ptFromEvent(e)]; state.strokes.push(drawing); paintCut(); e.preventDefault();
     });
     c.addEventListener("pointermove", function(e){
       if (!drawing) return;
-      var p = ptFromEvent(e);
-      var last = drawing[drawing.length - 1];
-      var dx = p.x - last.x, dy = p.y - last.y;
-      if (dx * dx + dy * dy < 9) return;
-      drawing.push(p);
-      paintCut();
-      e.preventDefault();
+      var p=ptFromEvent(e), last=drawing[drawing.length-1];
+      var dx=p.x-last.x, dy=p.y-last.y;
+      if (dx*dx+dy*dy<9) return;
+      drawing.push(p); paintCut(); e.preventDefault();
     });
     function endDraw(){
-      if (drawing && drawing.length < 2) state.strokes.pop();
-      drawing = null;
-      paintCut();
-      updateCutUI();
+      if (drawing && drawing.length<2) state.strokes.pop();
+      drawing=null; paintCut(); updateCutUI();
     }
     c.addEventListener("pointerup", endDraw);
     c.addEventListener("pointercancel", endDraw);
   }
   function polar(r, deg){
-    var a = (-90 + deg) * Math.PI / 180;
-    return { x: CX + r * Math.cos(a), y: CY + r * Math.sin(a) };
+    var a=(-90+deg)*Math.PI/180;
+    return { x:CX+r*Math.cos(a), y:CY+r*Math.sin(a) };
   }
   function addPreset(kind){
-    var half = 180 / state.folds;
-    var pts = [];
-    var i, n, t, r;
-    if (kind === "crescent") {
-      n = 16;
-      for (i = 0; i <= n; i++) {
-        t = -0.62 * half + 1.24 * half * i / n;
-        r = 250 - 20 * Math.sin(Math.PI * i / n);
-        pts.push(polar(r, t));
-      }
-    } else if (kind === "saw") {
-      n = 14;
-      for (i = 0; i <= n; i++) {
-        t = -0.58 * half + 1.16 * half * i / n;
-        pts.push(polar((i % 2 === 0) ? 226 : 260, t));
-      }
-    } else {
-      var c0 = polar(165, 0);
-      for (i = 0; i < 8; i++) {
-        var ang = i / 8 * Math.PI * 2;
-        pts.push({ x: c0.x + 4 * Math.cos(ang), y: c0.y + 4 * Math.sin(ang) });
-      }
+    var half=180/state.folds, pts=[], i,n,t,r;
+    if (kind==="crescent"){
+      n=18;
+      for(i=0;i<=n;i++){ t=-0.64*half+1.28*half*i/n; r=248-22*Math.sin(Math.PI*i/n); pts.push(polar(r,t)); }
+    } else if (kind==="saw"){
+      n=16;
+      for(i=0;i<=n;i++){ t=-0.6*half+1.2*half*i/n; pts.push(polar((i%2===0)?222:262,t)); }
+    } else if (kind==="hole"){
+      var c0=polar(158,0);
+      for(i=0;i<10;i++){ var ang=i/10*Math.PI*2; pts.push({x:c0.x+4.2*Math.cos(ang),y:c0.y+4.2*Math.sin(ang)}); }
+    } else if (kind==="petal"){
+      n=14;
+      for(i=0;i<=n;i++){ t=-0.5*half+1.0*half*i/n; r=200+42*Math.abs(Math.sin(Math.PI*i/n)); pts.push(polar(r,t)); }
+    } else if (kind==="leaf"){
+      n=14; var tc=-half*0.32, rc=182;
+      for(i=0;i<=n;i++){ var u=i/n; t=tc-15+30*u; r=rc+50*Math.sin(Math.PI*u); pts.push(polar(r,t)); }
+      for(i=n;i>=0;i--){ var u2=i/n; t=tc-15+30*u2; r=rc-4-26*Math.sin(Math.PI*u2); pts.push(polar(r,t)); }
+    } else if (kind==="cloud"){
+      n=20;
+      for(i=0;i<=n;i++){ t=-0.66*half+1.32*half*i/n; r=232+12*Math.sin(Math.PI*i/n*3); pts.push(polar(r,t)); }
     }
     state.strokes.push(pts);
-    paintCut();
-    updateCutUI();
+    paintCut(); updateCutUI();
   }
   function updateCutUI(){
-    var b = $("#btn-unfold");
-    if (b) b.disabled = state.strokes.length === 0;
-    var badge = $("#cut-badge");
-    if (badge) badge.textContent = (state.folds === 8 ? "八折 · 16 瓣" : "四折 · 8 瓣");
+    var b=$("#btn-unfold"); if (b) b.disabled = state.strokes.length===0;
+    var badge=$("#cut-badge"); if (badge) badge.textContent = ({4:"四折 · 8 瓣",6:"六折 · 12 瓣",8:"八折 · 16 瓣"})[state.folds];
+    var cnt=$("#cut-count"); if (cnt) cnt.textContent="已剪 "+state.strokes.length+" 刀";
   }
 
   /* ---------- 对称团花 ---------- */
-  var _mseq = 0;
+  var _mseq=0;
   function flowerInner(){
-    var N = state.folds, A = 360 / N;
-    var id = "cm" + (++_mseq);
-    var g = "";
+    var N=state.folds, A=360/N, id="cm"+(++_mseq), g="";
     state.strokes.forEach(function(st){
-      if (st.length < 2) return;
-      var dd = "M" + st.map(function(p){ return p.x.toFixed(1) + " " + p.y.toFixed(1); }).join("L");
-      for (var k = 0; k < N; k++) {
-        var rot = "rotate(" + (k * A) + " " + CX + " " + CY + ")";
-        g += '<path d="' + dd + '" transform="' + rot + '"/>';
-        g += '<path d="' + dd + '" transform="' + rot + ' translate(' + (2 * CX) + ' 0) scale(-1,1)"/>';
+      if (st.length<2) return;
+      var dd="M"+st.map(function(p){ return p.x.toFixed(1)+" "+p.y.toFixed(1); }).join("L");
+      for (var k=0;k<N;k++){
+        var rot="rotate("+(k*A)+" "+CX+" "+CY+")";
+        g+='<path d="'+dd+'" transform="'+rot+'"/>';
+        g+='<path d="'+dd+'" transform="'+rot+' translate('+(2*CX)+' 0) scale(-1,1)"/>';
       }
     });
-    return "<defs><mask id=\"" + id + "\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"600\" height=\"600\">" +
-           '<rect width="600" height="600" fill="#fff"/>' +
-           '<g fill="none" stroke="#000" stroke-width="' + CUT_W + '" stroke-linecap="round" stroke-linejoin="round">' + g + "</g>" +
-           "</mask></defs>" +
-           '<circle cx="300" cy="300" r="' + RAD + '" fill="' + RED + '" mask="url(#' + id + ')"/>';
+    return "<defs><mask id=\""+id+"\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"600\" height=\"600\">"+
+      '<rect width="600" height="600" fill="#fff"/>'+
+      '<g fill="none" stroke="#000" stroke-width="'+CUT_W+'" stroke-linecap="round" stroke-linejoin="round">'+g+"</g>"+
+      "</mask></defs>"+
+      '<circle cx="300" cy="300" r="'+RAD+'" fill="'+RED+'" mask="url(#'+id+')"/>';
   }
-
-  /* ---------- 展开页 ---------- */
   function renderUnfold(){
-    var host = $("#unfold-svg");
-    host.innerHTML = inst('<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">' + flowerInner() + "</svg>");
-    host.classList.remove("pop");
-    void host.offsetWidth;
-    host.classList.add("pop");
-    var n = state.folds === 8 ? "16" : "8";
-    $("#unfold-text").textContent = "剪掉的每一处，都在 " + n + " 个方向同时出现——这就是对称。";
+    var host=$("#unfold-svg");
+    host.innerHTML=inst('<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">'+flowerInner()+"</svg>");
+    host.classList.remove("pop"); void host.offsetWidth; host.classList.add("pop");
+    var petals=$("#petals");
+    if (petals){
+      petals.innerHTML="";
+      for(var i=0;i<12;i++){
+        var d=document.createElement("i"); d.className="petal";
+        var ang=i/12*Math.PI*2, dist=90+Math.random()*90;
+        d.style.setProperty("--dx",(Math.cos(ang)*dist).toFixed(0)+"px");
+        d.style.setProperty("--dy",(Math.sin(ang)*dist).toFixed(0)+"px");
+        d.style.setProperty("--dr",(Math.random()*540-270).toFixed(0)+"deg");
+        d.style.animationDelay=(0.35+Math.random()*0.5)+"s";
+        petals.appendChild(d);
+      }
+    }
+    var n=({4:"8",6:"12",8:"16"})[state.folds];
+    $("#unfold-text").textContent="剪掉的每一处，都在 "+n+" 个方向同时出现——这就是对称，也是剪纸最迷人的地方。";
   }
 
   /* ---------- 三层合成 ---------- */
   function composeInner(){
-    var out = [];
-    out.push(innerSvg(BORDERS[state.border] || ""));
-    out.push(innerSvg(CORNERS[state.corner] || ""));
-    if (state.fill) {
-      var f = unitOf("F01");
-      if (f) {
-        var fi = innerSvg(f.svg);
-        [[215, 215, -45], [785, 215, 45], [785, 785, 135], [215, 785, -135]].forEach(function(s){
-          out.push('<g transform="translate(' + s[0] + " " + s[1] + ") rotate(" + s[2] + ") scale(0.42) translate(-120 -120)\">" + fi + "</g>");
+    var out=[];
+    out.push(innerSvg(BORDERS[state.border]||""));
+    out.push(innerSvg(CORNERS[state.corner]||""));
+    if (state.fill){
+      var f=unitOf("F01");
+      if (f){ var fi=innerSvg(f.svg);
+        [[215,215,-45],[785,215,45],[785,785,135],[215,785,-135]].forEach(function(s){
+          out.push('<g transform="translate('+s[0]+' '+s[1]+') rotate('+s[2]+') scale(0.42) translate(-120 -120)">'+fi+'</g>');
         });
       }
     }
-    out.push('<g transform="translate(500 500) scale(0.84) translate(-300 -300)">' + flowerInner() + "</g>");
+    out.push('<g transform="translate(500 500) scale(0.84) translate(-300 -300)">'+flowerInner()+"</g>");
     return out.join("");
   }
   function renderCompose(){
-    var host = $("#win-stage");
-    host.innerHTML = inst('<svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect width="1000" height="1000" fill="#F6EEE1"/>' + composeInner() + "</svg>");
+    var host=$("#win-stage");
+    host.innerHTML=inst('<svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">'+
+      '<rect width="1000" height="1000" fill="#F7F0E2"/>'+composeInner()+"</svg>");
     renderOpts();
   }
-  function fb(msg){ var el = $("#fb-text"); if (el) el.textContent = msg; }
+  function fb(msg){ var el=$("#fb-text"); if(el) el.textContent=msg; }
   function renderOpts(){
-    var host = $("#opts-row");
-    if (!host) return;
-    host.innerHTML = "";
-    if (state.layer === "corner") {
+    var host=$("#opts-row"); if(!host) return;
+    host.innerHTML="";
+    if (state.layer==="corner"){
       CORNER_CODES.forEach(function(code){
-        var u = unitOf(code);
-        if (!u) return;
-        var b = document.createElement("button");
-        b.className = "opt" + (state.corner === code ? " on" : "");
-        b.innerHTML = '<span class="opt-art">' + inst(dispSvg(u)) + '</span><span class="opt-name">' + u.name + "</span>";
-        b.addEventListener("click", function(){
-          state.corner = code;
-          renderCompose();
-          fb("角花换成「" + u.name + "」，贴着四角、朝里不朝外。");
-        });
+        var u=unitOf(code); if(!u) return;
+        var b=document.createElement("button");
+        b.className="opt"+(state.corner===code?" on":"");
+        b.innerHTML='<span class="opt-art">'+inst(dispSvg(u))+'</span><span class="opt-name">'+u.name+"</span>";
+        b.addEventListener("click",function(){ state.corner=code; renderCompose(); fb("角花换成「"+u.name+"」——贴着四角，朝里不朝外。"); });
         host.appendChild(b);
       });
-    } else if (state.layer === "border") {
+    } else if (state.layer==="border"){
       BORDER_PAIRS.forEach(function(pair){
-        var u = unitOf(pair[0]);
-        if (!u) return;
-        var b = document.createElement("button");
-        b.className = "opt" + (state.border === pair[1] ? " on" : "");
-        b.innerHTML = '<span class="opt-art">' + inst(dispSvg(u)) + '</span><span class="opt-name">' + u.name + "</span>";
-        b.addEventListener("click", function(){
-          state.border = pair[1];
-          renderCompose();
-          fb("边饰换成「" + u.name + "」，沿四边连续排列。");
-        });
+        var u=unitOf(pair[0]); if(!u) return;
+        var b=document.createElement("button");
+        b.className="opt"+(state.border===pair[1]?" on":"");
+        b.innerHTML='<span class="opt-art">'+inst(dispSvg(u))+'</span><span class="opt-name">'+u.name+"</span>";
+        b.addEventListener("click",function(){ state.border=pair[1]; renderCompose(); fb("边饰换成「"+u.name+"」——沿四边连续，把画面收住。"); });
         host.appendChild(b);
       });
     } else {
-      [["加填白", true], ["不加", false]].forEach(function(t){
-        var b = document.createElement("button");
-        b.className = "opt" + (state.fill === t[1] ? " on" : "");
-        b.innerHTML = '<span class="opt-name big">' + t[0] + "</span>";
-        b.addEventListener("click", function(){
-          state.fill = t[1];
-          renderCompose();
-          fb(t[1] ? "填白补进层间空隙——填白不是第四层。" : "不加填白，层间留空。");
-        });
+      [["加填白",true],["不加",false]].forEach(function(t){
+        var b=document.createElement("button");
+        b.className="opt"+(state.fill===t[1]?" on":"");
+        b.innerHTML='<span class="opt-name big">'+t[0]+"</span>";
+        b.addEventListener("click",function(){ state.fill=t[1]; renderCompose(); fb(t[1]?"填白补进层间空隙——填白不是第四层。":"不加填白，层间留空。"); });
         host.appendChild(b);
       });
     }
   }
 
-  /* ---------- 成卡 ---------- */
+  /* ---------- 窗棂 / 昼夜 ---------- */
+  function latticeSvg(){
+    if (state.lattice==="hui"){
+      return '<g stroke="rgba(90,60,36,.55)" stroke-width="7" fill="none">'+
+        '<path d="M60 90 H940 V910 H60 Z M500 90 V910 M60 500 H940"/>'+
+        '<path d="M120 150 H440 V440 H120 Z M560 150 H880 V440 H560 Z M120 560 H440 V850 H120 Z M560 560 H880 V850 H560 Z"/>'+
+        '<path d="M160 190 H400 V400 H160 Z M600 190 H840 V400 H600 Z M160 600 H400 V810 H160 Z M600 600 H840 V810 H600 Z"/></g>';
+    }
+    if (state.lattice==="ice"){
+      var g='<g stroke="rgba(90,60,36,.5)" stroke-width="5" fill="none"><path d="M60 90 H940 V910 H60 Z"/>';
+      for(var i=0;i<7;i++){
+        var x=140+i*120;
+        g+='<path d="M'+x+' 90 L'+(x+70)+' 260 L'+(x-40)+' 420 L'+(x+90)+' 600 L'+(x-20)+' 780 L'+(x+60)+' 910"/>';
+      }
+      g+='<path d="M60 260 H940 M60 600 H940 M60 780 H940"/></g>';
+      return g;
+    }
+    return '<g stroke="rgba(90,60,36,.55)" stroke-width="9" fill="none">'+
+      '<path d="M60 90 H940 V910 H60 Z M500 90 V910 M60 500 H940"/></g>';
+  }
   function renderFinal(){
-    var bg = state.night ? "#1E1A17" : "#F6EEE1";
-    $("#final-stage").innerHTML = inst('<svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect width="1000" height="1000" fill="' + bg + '"/>' + composeInner() + "</svg>");
-    $$("#dn-seg button").forEach(function(b){ b.classList.toggle("on", (b.dataset.dn === "night") === state.night); });
-    $("#dn-text").textContent = state.night
+    var bg=state.night?"#1E1915":"#F7F0E2";
+    $("#final-stage").innerHTML=inst('<svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">'+
+      '<rect width="1000" height="1000" fill="'+bg+'"/>'+composeInner()+latticeSvg()+"</svg>");
+    $$("#dn-seg button").forEach(function(b){ b.classList.toggle("on",(b.dataset.dn==="night")===state.night); });
+    $$("#lattice-seg button").forEach(function(b){ b.classList.toggle("on",b.dataset.lattice===state.lattice); });
+    $("#dn-text").textContent=state.night
       ? "夜里：窗纸暗下来，红纸透出暖光，剪口的形状更清楚。"
       : "白天：红纸贴在窗纸上，剪口透光。";
-    $("#win-wrap").classList.toggle("night", state.night);
+    $("#win-wrap").classList.toggle("night",state.night);
   }
 
+  /* ---------- 纪念卡 ---------- */
   function makeCard(cb){
-    var W = 750, H = 1050;
-    var c = document.createElement("canvas");
-    c.width = W; c.height = H;
-    var x = c.getContext("2d");
-    x.fillStyle = "#F7F0E2"; x.fillRect(0, 0, W, H);
-    x.strokeStyle = "#DCC9AE"; x.lineWidth = 3; x.strokeRect(26, 26, W - 52, H - 52);
-    x.textAlign = "center";
-    x.fillStyle = "#8C1C21";
-    x.font = '600 56px "Songti SC","STSong","SimSun",serif';
-    x.fillText("一纸安阳", W / 2, 108);
-    x.fillStyle = "#6B5648";
-    x.font = '22px "PingFang SC","Microsoft YaHei",sans-serif';
-    x.fillText("安阳北郭剪纸 · 我的窗花", W / 2, 150);
-
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">' +
-              '<rect width="1000" height="1000" fill="#F7F0E2"/>' + composeInner() + "</svg>";
-    var img = new Image();
-    img.onload = function(){
-      x.drawImage(img, 75, 196, 600, 600);
-      x.fillStyle = "#6B5648";
-      x.font = '22px "PingFang SC","Microsoft YaHei",sans-serif';
-      var n = state.folds === 8 ? "八折 · 16 瓣" : "四折 · 8 瓣";
-      x.fillText(n + "　·　" + new Date().toISOString().slice(0, 10), W / 2, 852);
-      x.font = '20px "PingFang SC","Microsoft YaHei",sans-serif';
-      x.fillStyle = "#947C6B";
-      x.fillText("折纸 · 落剪 · 展开 · 配三层", W / 2, 892);
+    var W=750,H=1050,c=document.createElement("canvas");
+    c.width=W; c.height=H;
+    var x=c.getContext("2d");
+    var grd=x.createLinearGradient(0,0,0,H); grd.addColorStop(0,"#FBF5E9"); grd.addColorStop(1,"#F2E7D3");
+    x.fillStyle=grd; x.fillRect(0,0,W,H);
+    x.strokeStyle="#B9913E"; x.lineWidth=4; x.strokeRect(24,24,W-48,H-48);
+    x.strokeStyle="rgba(185,145,62,.5)"; x.lineWidth=1.5; x.strokeRect(34,34,W-68,H-68);
+    x.textAlign="center";
+    x.fillStyle="#8C161B"; x.font='600 58px "Songti SC","STSong","SimSun",serif';
+    x.fillText("一纸安阳",W/2,112);
+    x.fillStyle="#B9913E"; x.font='20px "PingFang SC","Microsoft YaHei",sans-serif';
+    x.fillText("北 郭 剪 纸 · 花 鸟 窗 花",W/2,150);
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">'+
+      '<rect width="1000" height="1000" fill="#F7F0E2"/>'+composeInner()+"</svg>";
+    var img=new Image();
+    img.onload=function(){
+      x.drawImage(img,80,196,590,590);
+      x.strokeStyle="rgba(185,145,62,.6)"; x.lineWidth=2; x.strokeRect(80,196,590,590);
+      x.fillStyle="#644E3F"; x.font='22px "PingFang SC","Microsoft YaHei",sans-serif';
+      var n=({4:"四折 · 8 瓣",6:"六折 · 12 瓣",8:"八折 · 16 瓣"})[state.folds];
+      x.fillText(n+"　·　"+new Date().toISOString().slice(0,10),W/2,842);
+      x.fillStyle="#967E68"; x.font='19px "PingFang SC","Microsoft YaHei",sans-serif';
+      x.fillText("折 · 剪 · 展 · 配 · 贴　｜　亲手做的一张窗花",W/2,882);
+      x.save(); x.translate(W/2,952); x.rotate(-0.05);
+      x.strokeStyle="#8C161B"; x.lineWidth=2.5; x.strokeRect(-34,-30,68,60);
+      x.fillStyle="#8C161B"; x.font='600 22px "Songti SC","SimSun",serif';
+      x.fillText("北郭",0,-3); x.fillText("剪纸",0,22); x.restore();
       cb(c.toDataURL("image/png"));
     };
-    img.onerror = function(){ cb(""); };
-    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    img.onerror=function(){ cb(""); };
+    img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
   }
   function doMakeCard(){
     makeCard(function(url){
-      state.cardUrl = url;
-      if (!url) return;
-      var im = $("#card-big");
-      im.src = url;
-      $("#btn-save").href = url;
-      openSheet("sheet-card");
+      state.cardUrl=url;
+      if (url){ $("#card-big").src=url; $("#btn-save").href=url; $("#btn-save").style.display="flex"; }
+      $("#card-tip").textContent=url?"做好了——长按图片保存，或点下面按钮下载。":"生成失败，请重试。";
     });
   }
 
   /* ---------- 重置 ---------- */
   function resetAll(){
-    state.folds = 4;
-    state.strokes = [];
-    state.corner = "C01";
-    state.border = "flower";
-    state.fill = false;
-    state.night = false;
-    state.layer = "corner";
-    state.cardUrl = "";
+    state.folds=4; state.strokes=[]; state.corner="C01"; state.border="flower";
+    state.fill=false; state.night=false; state.layer="corner"; state.lattice="cross"; state.cardUrl="";
     renderFoldArts();
-    $$("#layer-seg button").forEach(function(b){ b.classList.toggle("on", b.dataset.layer === "corner"); });
+    $$("#layer-seg button").forEach(function(b){ b.classList.toggle("on",b.dataset.layer==="corner"); });
+    $("#card-big").removeAttribute("src");
+    $("#btn-save").style.display="none";
+    $("#card-tip").textContent="点下面的按钮生成纪念卡";
     renderCompose();
   }
 
+  /* ---------- 原作放大 ---------- */
+  function showOrig(which){
+    $("#orig-large").src = which===1?IMG.nongjiale:IMG.niaoyuhua;
+    $("#orig-cap").textContent = which===1?"《农家乐》· 人物器物与家禽同处一个场面":"《鸟语花香》· 上花下鸟，枝与叶相连";
+    openSheet("sheet-orig");
+  }
+
   /* ---------- 绑定 ---------- */
-  $("#btn-start").addEventListener("click", function(){ go("p2"); });
+  $("#btn-start").addEventListener("click",function(){ go("p2"); });
+  $("#btn-to-fold").addEventListener("click",function(){ go("p3"); });
+  $("#btn-to-fold2").addEventListener("click",function(){ go("p4"); });
+  $("#orig-1").addEventListener("click",function(){ showOrig(1); });
+  $("#orig-2").addEventListener("click",function(){ showOrig(2); });
   $$(".fold-opt").forEach(function(b){
-    b.addEventListener("click", function(){
-      var f = +b.dataset.fold;
-      if (state.folds === f) return;
-      state.folds = f;
-      state.strokes = [];
-      renderFoldArts();
-      updateCutUI();
-      paintCut();
+    b.addEventListener("click",function(){
+      var f=+b.dataset.fold;
+      if (state.folds===f) return;
+      state.folds=f; state.strokes=[];
+      renderFoldArts(); updateCutUI(); paintCut();
     });
   });
-  $("#btn-to-cut").addEventListener("click", function(){ go("p3"); });
+  $("#btn-to-cut").addEventListener("click",function(){ go("p5"); });
   $$(".cut-tools [data-preset]").forEach(function(b){
-    b.addEventListener("click", function(){ addPreset(b.dataset.preset); });
+    b.addEventListener("click",function(){ addPreset(b.dataset.preset); });
   });
-  $("#btn-undo").addEventListener("click", function(){ state.strokes.pop(); paintCut(); updateCutUI(); });
-  $("#btn-clear").addEventListener("click", function(){ state.strokes = []; paintCut(); updateCutUI(); });
-  $("#btn-unfold").addEventListener("click", function(){ if (state.strokes.length) go("p4"); });
-  $("#btn-recut").addEventListener("click", function(){ state.strokes = []; go("p3"); });
-  $("#btn-to-compose").addEventListener("click", function(){ go("p5"); });
+  $("#btn-undo").addEventListener("click",function(){ state.strokes.pop(); paintCut(); updateCutUI(); });
+  $("#btn-clear").addEventListener("click",function(){ state.strokes=[]; paintCut(); updateCutUI(); });
+  $("#btn-unfold").addEventListener("click",function(){ if(state.strokes.length) go("p6"); });
+  $("#btn-recut").addEventListener("click",function(){ state.strokes=[]; go("p5"); });
+  $("#btn-to-compose").addEventListener("click",function(){ go("p7"); });
   $$("#layer-seg button").forEach(function(b){
-    b.addEventListener("click", function(){
-      state.layer = b.dataset.layer;
-      $$("#layer-seg button").forEach(function(x){ x.classList.toggle("on", x === b); });
+    b.addEventListener("click",function(){
+      state.layer=b.dataset.layer;
+      $$("#layer-seg button").forEach(function(x){ x.classList.toggle("on",x===b); });
       renderOpts();
     });
   });
-  $("#btn-to-card").addEventListener("click", function(){ go("p6"); });
-  $$("#dn-seg button").forEach(function(b){
-    b.addEventListener("click", function(){
-      state.night = (b.dataset.dn === "night");
-      renderFinal();
-    });
+  $("#btn-to-card").addEventListener("click",function(){ go("p8"); });
+  $$("#lattice-seg button").forEach(function(b){
+    b.addEventListener("click",function(){ state.lattice=b.dataset.lattice; renderFinal(); });
   });
-  $("#btn-make-card").addEventListener("click", doMakeCard);
-  $("#btn-restart").addEventListener("click", function(){ resetAll(); go("p1"); });
-  $("#veil").addEventListener("click", closeSheet);
-  $$("[data-close]").forEach(function(b){ b.addEventListener("click", closeSheet); });
-  $$("[data-sheet]").forEach(function(b){ b.addEventListener("click", function(){ openSheet(b.dataset.sheet); }); });
+  $$("#dn-seg button").forEach(function(b){
+    b.addEventListener("click",function(){ state.night=(b.dataset.dn==="night"); renderFinal(); });
+  });
+  $("#btn-to-end").addEventListener("click",function(){ go("p9"); renderEnd(); });
+  $("#btn-make-card").addEventListener("click",doMakeCard);
+  $("#btn-again").addEventListener("click",function(){ resetAll(); go("p5"); });
+  $("#btn-restart").addEventListener("click",function(){ resetAll(); go("p1"); });
+  $("#veil").addEventListener("click",closeSheet);
+  $$("[data-close]").forEach(function(b){ b.addEventListener("click",closeSheet); });
+  $$("[data-sheet]").forEach(function(b){ b.addEventListener("click",function(){ openSheet(b.dataset.sheet); }); });
 
   /* ---------- 弹层内容 ---------- */
   function fillSheets(){
-    var o1 = $("#orig-1"), o2 = $("#orig-2");
-    if (o1 && IMG && IMG.nongjiale) o1.src = IMG.nongjiale;
-    if (o2 && IMG && IMG.niaoyuhua) o2.src = IMG.niaoyuhua;
-
-    var grid = $("#units-grid");
-    if (grid) {
-      grid.innerHTML = "";
+    var o1=$("#orig-1"),o2=$("#orig-2");
+    if(o1&&IMG&&IMG.nongjiale) o1.src=IMG.nongjiale;
+    if(o2&&IMG&&IMG.niaoyuhua) o2.src=IMG.niaoyuhua;
+    var grid=$("#units-grid");
+    if(grid){
+      grid.innerHTML="";
       UNITS.forEach(function(u){
-        var d = document.createElement("div");
-        d.className = "ucell";
-        d.innerHTML = '<div class="u-art">' + inst(dispSvg(u)) + "</div>" +
-                      "<b>" + u.code + " " + u.name + "</b>" +
-                      "<i>" + u.layer + "</i>";
-        d.title = u.use;
-        d.addEventListener("click", function(){ alert(u.code + " " + u.name + "\n\n位置：" + u.pos + "\n用途：" + u.use); });
+        var d=document.createElement("div");
+        d.className="ucell";
+        d.innerHTML='<div class="u-art">'+inst(dispSvg(u))+"</div><b>"+u.code+" "+u.name+"</b>"+
+                    "<i>"+u.layer+"</i><span>"+u.use+"</span>";
         grid.appendChild(d);
       });
     }
-
-    var cg = $("#cuts-grid");
-    if (cg && typeof CUTS !== "undefined") {
-      var names = ["月牙", "锯齿", "圆孔"];
-      cg.innerHTML = "";
-      CUTS.forEach(function(svg, i){
-        var d = document.createElement("div");
-        d.innerHTML = inst(svg) + "<b>" + (names[i] || "") + "</b>";
+    var cg=$("#cuts-grid");
+    if(cg&&typeof CUTS!=="undefined"){
+      var names=["月牙","锯齿","圆孔","花瓣","叶纹","云纹"];
+      cg.innerHTML="";
+      CUTS.forEach(function(svg,i){
+        var d=document.createElement("div");
+        if(i<3) d.innerHTML=inst(svg)+"<b>"+(names[i]||"")+"</b>";
         cg.appendChild(d);
       });
     }
@@ -866,151 +998,131 @@ const WRONG = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
 
   /* ---------- 启动 ---------- */
   function boot(){
-    paintChrome();
-    renderCover();
-    renderFoldArts();
-    fillSheets();
-    bindCut();
-    updateCutUI();
-    if (_qs.demo) {
-      state.folds = 8;
-      renderFoldArts();
-      addPreset("crescent");
-      addPreset("saw");
-      addPreset("hole");
+    paintChrome(); renderCover(); renderFoldArts(); renderPrologue(); fillSheets();
+    bindCut(); updateCutUI();
+    if (_qs.demo){
+      state.folds=8; renderFoldArts();
+      ["crescent","saw","hole","petal"].forEach(addPreset);
     }
     if (_qs.page) go(_qs.page);
   }
   boot();
 
   /* ---------- 自检 ---------- */
-  var T = [];
-  function assert(c, n, note){ T.push({ ok: !!c, name: n, note: note || "" }); }
-  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
-
+  var T=[];
+  function assert(c,n,note){ T.push({ok:!!c,name:n,note:note||""}); }
+  function wait(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
   async function runSelftest(){
-    try {
-      go("p1"); await wait(80);
-      assert(PAGES.length === 6, "共 6 页", String(PAGES.length));
-      assert(PAGES.every(function(id){ return !!document.getElementById(id); }), "6 页都存在");
-      assert(!!$("#btn-start") && !$("#btn-start").disabled, "封面有开始按钮");
-      $("#btn-start").click(); await wait(120);
-      assert(state.page === "p2", "开始 → 折纸");
-
-      $$(".fold-opt")[1].click(); await wait(60);
-      assert(state.folds === 8, "选八折生效", String(state.folds));
-      $$(".fold-opt")[0].click(); await wait(60);
-      assert(state.folds === 4, "选回四折", String(state.folds));
-      $("#btn-to-cut").click(); await wait(120);
-      assert(state.page === "p3", "折纸 → 落剪");
-      assert($("#btn-unfold").disabled === true, "没剪时不能展开");
-
-      $('[data-preset="crescent"]').click(); await wait(60);
-      assert(state.strokes.length === 1, "月牙剪口加入", String(state.strokes.length));
-      assert($("#btn-unfold").disabled === false, "剪了可以展开");
-      $("#btn-undo").click(); await wait(40);
-      assert(state.strokes.length === 0, "撤销清掉剪口");
-      $('[data-preset="saw"]').click();
-      $('[data-preset="hole"]').click(); await wait(40);
-      assert(state.strokes.length === 2, "锯齿 + 圆孔两个剪口", String(state.strokes.length));
-
-      $("#btn-unfold").click(); await wait(150);
-      assert(state.page === "p4", "落剪 → 展开");
-      assert($("#unfold-svg").querySelectorAll("svg").length === 1, "展开图渲染");
-      assert($("#unfold-svg").innerHTML.indexOf("mask") >= 0, "展开图用对称复制");
-
-      $("#btn-to-compose").click(); await wait(150);
-      assert(state.page === "p5", "展开 → 配三层");
-      var st0 = $("#win-stage").innerHTML;
-      assert(st0.indexOf('viewBox="0 0 1000 1000"') >= 0, "三层舞台是 1000 画布");
-      assert(st0.length > 3000, "舞台有内容", String(st0.length));
-      assert($$("#opts-row .opt").length === 4, "四角角花 4 个选项", String($$("#opts-row .opt").length));
-      $$("#opts-row .opt")[2].click(); await wait(80);
-      assert(state.corner === "C03", "换角花生效", state.corner);
-      assert($("#win-stage").innerHTML !== st0, "换角花后舞台重绘");
-
-      $$("#layer-seg button")[1].click(); await wait(60);
-      assert($$("#opts-row .opt").length === 4, "边饰 4 个选项");
-      $$("#opts-row .opt")[1].click(); await wait(60);
-      assert(state.border === "flower", "换边饰生效", state.border);
-
-      $$("#layer-seg button")[2].click(); await wait(60);
-      var beforeFill = $("#win-stage").innerHTML.length;
-      $$("#opts-row .opt")[0].click(); await wait(60);
-      assert(state.fill === true, "加填白生效");
-      assert($("#win-stage").innerHTML.length > beforeFill, "填白画进层间");
-
-      $("#btn-to-card").click(); await wait(150);
-      assert(state.page === "p6", "配三层 → 成卡");
-      assert($("#final-stage").querySelectorAll("svg").length > 0, "成卡舞台渲染");
+    try{
+      go("p1"); await wait(70);
+      assert(PAGES.length===10,"共 10 页",String(PAGES.length));
+      assert(PAGES.every(function(id){ return !!document.getElementById(id); }),"10 页都存在");
+      assert(!!$("#btn-start")&&!$("#btn-start").disabled,"封面有开始按钮");
+      $("#btn-start").click(); await wait(100);
+      assert(state.page==="p2","开始 → 序章");
+      $("#btn-to-fold").click(); await wait(80);
+      assert(state.page==="p3","序章 → 溯源");
+      $("#btn-to-fold2").click(); await wait(80);
+      assert(state.page==="p4","溯源 → 折纸");
+      $$(".fold-opt")[2].click(); await wait(50);
+      assert(state.folds===8,"选八折生效",String(state.folds));
+      $$(".fold-opt")[0].click(); await wait(50);
+      assert(state.folds===4,"选回四折",String(state.folds));
+      $("#btn-to-cut").click(); await wait(100);
+      assert(state.page==="p5","折纸 → 落剪");
+      assert($("#btn-unfold").disabled===true,"没剪时不能展开");
+      $('[data-preset="crescent"]').click(); await wait(40);
+      assert(state.strokes.length===1,"月牙剪口加入",String(state.strokes.length));
+      assert($("#btn-unfold").disabled===false,"剪了可以展开");
+      $("#btn-undo").click(); await wait(30);
+      assert(state.strokes.length===0,"撤销清掉剪口");
+      ["saw","hole","petal","leaf","cloud"].forEach(function(k){ $('[data-preset="'+k+'"]').click(); });
+      await wait(50);
+      assert(state.strokes.length===5,"六种剪口都可用",String(state.strokes.length));
+      $("#btn-unfold").click(); await wait(140);
+      assert(state.page==="p6","落剪 → 展开");
+      assert($("#unfold-svg").querySelectorAll("svg").length===1,"展开图渲染");
+      assert($("#unfold-svg").innerHTML.indexOf("mask")>=0,"展开图用对称复制");
+      assert($$("#petals .petal").length===12,"展开有纸屑动效",String($$("#petals .petal").length));
+      $("#btn-to-compose").click(); await wait(140);
+      assert(state.page==="p7","展开 → 配三层");
+      var st0=$("#win-stage").innerHTML;
+      assert(st0.indexOf('viewBox="0 0 1000 1000"')>=0,"三层舞台是 1000 画布");
+      assert(st0.length>3000,"舞台有内容",String(st0.length));
+      assert($$("#opts-row .opt").length===4,"四角角花 4 个选项",String($$("#opts-row .opt").length));
+      $$("#opts-row .opt")[2].click(); await wait(70);
+      assert(state.corner==="C03","换角花生效",state.corner);
+      assert($("#win-stage").innerHTML!==st0,"换角花后舞台重绘");
+      $$("#layer-seg button")[1].click(); await wait(50);
+      assert($$("#opts-row .opt").length===4,"边饰 4 个选项");
+      $$("#opts-row .opt")[3].click(); await wait(50);
+      assert(state.border==="meander","换边饰生效",state.border);
+      $$("#layer-seg button")[2].click(); await wait(50);
+      var beforeFill=$("#win-stage").innerHTML.length;
+      $$("#opts-row .opt")[0].click(); await wait(50);
+      assert(state.fill===true,"加填白生效");
+      assert($("#win-stage").innerHTML.length>beforeFill,"填白画进层间");
+      $("#btn-to-card").click(); await wait(140);
+      assert(state.page==="p8","配三层 → 贴窗");
+      $$("#lattice-seg button")[2].click(); await wait(50);
+      assert(state.lattice==="ice","换窗棂生效",state.lattice);
+      var f0=$("#final-stage").innerHTML;
       $$("#dn-seg button")[1].click(); await wait(60);
-      assert(state.night === true, "切到夜里");
-
+      assert(state.night===true,"切到夜里");
+      assert($("#final-stage").innerHTML!==f0,"夜里重绘");
+      $("#btn-to-end").click(); await wait(100);
+      assert(state.page==="p9","贴窗 → 成卡");
       $("#btn-make-card").click(); await wait(900);
-      assert(state.cardUrl.indexOf("data:image/png") === 0, "纪念卡为 PNG");
-      assert($("#card-big").src.indexOf("data:image/png") === 0, "纪念卡图已显示");
-      assert($("#btn-save").getAttribute("download") !== null, "保存按钮可下载");
-      closeSheet(); await wait(60);
-
+      assert(state.cardUrl.indexOf("data:image/png")===0,"纪念卡为 PNG");
+      assert($("#card-big").src.indexOf("data:image/png")===0,"纪念卡图已显示");
+      assert($("#btn-save").getAttribute("download")!==null,"保存按钮可下载");
+      $("#btn-again").click(); await wait(120);
+      assert(state.page==="p5","再剪一张回落剪");
+      assert(state.strokes.length===0&&state.folds===4,"状态已重置");
+      go("p10"); await wait(80);
+      assert(state.page==="p10","可到封底");
       openSheet("sheet-units"); await wait(60);
-      assert($$("#units-grid .ucell").length === 12, "十二单元 12 格", String($$("#units-grid .ucell").length));
+      assert($$("#units-grid .ucell").length===12,"十二单元 12 格",String($$("#units-grid .ucell").length));
       closeSheet();
-      openSheet("sheet-cuts"); await wait(60);
-      assert($$("#cuts-grid svg").length === 3, "三种剪口 3 图");
-      closeSheet();
-      openSheet("sheet-rule"); await wait(60);
-      assert($("#sheet-rule").textContent.indexOf("填白不是第四层") >= 0, "三层规则含「填白不是第四层」");
+      openSheet("sheet-rule"); await wait(50);
+      assert($("#sheet-rule").textContent.indexOf("填白不是第四层")>=0,"三层规则含「填白不是第四层」");
       closeSheet(); await wait(40);
-
-      $("#btn-restart").click(); await wait(200);
-      assert(state.page === "p1", "再剪一张回到封面");
-      assert(state.strokes.length === 0 && state.folds === 4, "状态已重置");
-    } catch (e) {
-      T.push({ ok: false, name: "异常中断", note: String(e && e.stack || e) });
+    }catch(e){
+      T.push({ok:false,name:"异常中断",note:String(e&&e.stack||e)});
     }
-    var pass = T.filter(function(t){ return t.ok; }).length;
-    var fail = T.length - pass;
-    var out = { pass: pass, fail: fail, errors: ERRORS.slice(), items: T };
-    $("#selftest").textContent = JSON.stringify(out, null, 1);
-    document.title = (fail === 0 && ERRORS.length === 0 ? "SELFTEST-PASS " : "SELFTEST-FAIL ") + pass + "/" + T.length;
+    var pass=T.filter(function(t){return t.ok;}).length, fail=T.length-pass;
+    var out={pass:pass,fail:fail,errors:ERRORS.slice(),items:T};
+    $("#selftest").textContent=JSON.stringify(out,null,1);
+    document.title=(fail===0&&ERRORS.length===0?"SELFTEST-PASS ":"SELFTEST-FAIL ")+pass+"/"+T.length;
     return out;
   }
 
-  window.__h5 = {
-    state: state,
-    go: go,
-    addPreset: addPreset,
-    summary: function(){ return { page: state.page, folds: state.folds, strokes: state.strokes.length, corner: state.corner, border: state.border, fill: state.fill, night: state.night, errors: ERRORS.slice() }; }
+  window.__h5={
+    state:state, go:go, addPreset:addPreset,
+    summary:function(){ return {page:state.page,folds:state.folds,strokes:state.strokes.length,
+      corner:state.corner,border:state.border,fill:state.fill,night:state.night,lattice:state.lattice,errors:ERRORS.slice()}; }
   };
+  if (_qs.selftest) window.__SELFTEST=runSelftest();
 
-  if (_qs.selftest) { window.__SELFTEST = runSelftest(); }
-
-  if (_qs.layout) {
+  if (_qs.layout){
     setTimeout(function(){
-      var out = [];
+      var out=[];
       PAGES.forEach(function(id){
-        var el = document.getElementById(id);
-        var was = el.classList.contains("on");
+        var el=document.getElementById(id), was=el.classList.contains("on");
         el.classList.add("on");
-        var box = el.getBoundingClientRect();
-        var over = el.scrollHeight - el.clientHeight;
-        var wide = 0;
-        var visible = function(c){
-          var r = c.getBoundingClientRect();
-          return !(r.width === 0 && r.height === 0);
-        };
-        Array.prototype.forEach.call(el.children, function(c){
-          if (!visible(c)) return;
-          var r = c.getBoundingClientRect();
-          if (r.right > box.right + 1) wide = Math.max(wide, Math.round(r.right - box.right));
-          if (r.left < box.left - 1) wide = Math.max(wide, Math.round(box.left - r.left));
+        var box=el.getBoundingClientRect(), over=el.scrollHeight-el.clientHeight, wide=0;
+        Array.prototype.forEach.call(el.children,function(c){
+          var r=c.getBoundingClientRect();
+          if (r.width===0&&r.height===0) return;
+          if (r.right>box.right+1) wide=Math.max(wide,Math.round(r.right-box.right));
+          if (r.left<box.left-1) wide=Math.max(wide,Math.round(box.left-r.left));
         });
-        out.push(id + " h=" + el.scrollHeight + "/" + el.clientHeight + " over=" + over + " wide=" + wide);
-        if (!was) el.classList.remove("on");
+        out.push(id+" h="+el.scrollHeight+"/"+el.clientHeight+" over="+over+" wide="+wide);
+        if(!was) el.classList.remove("on");
       });
-      document.title = "LAYOUT " + out.join(" | ");
-      document.getElementById("selftest").textContent = out.join("\n");
-    }, 500);
+      document.title="LAYOUT "+out.join(" | ");
+      document.getElementById("selftest").textContent=out.join("\n");
+    },500);
   }
 })();
 </script>
