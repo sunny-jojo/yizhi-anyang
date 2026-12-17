@@ -243,6 +243,32 @@ h2{font-family:var(--serif);font-size:23px;line-height:1.32;margin:0 0 9px;font-
 .rules b{color:var(--ink)}
 .detail-note{background:var(--gold-soft);border-radius:5px;padding:9px 12px;font-size:11.5px;line-height:1.75;color:#7a6331;margin-top:8px}
 #card-big-old{width:100%;max-width:290px;display:block;margin:0 auto 9px;border-radius:5px;border:1px solid var(--line)}
+
+/* ---------- 11 纹样谱系 ---------- */
+.use-chips{display:flex;gap:6px;margin:9px 0 4px}
+.use-chips button{flex:1;font-size:11px;padding:7px 3px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:20px;font-family:var(--sans)}
+.use-chips button.on{border-color:var(--gold);color:#8a6d2f;background:var(--gold-soft);font-weight:600}
+.use-note{font-size:11px;color:var(--ink-2);line-height:1.65;min-height:32px;padding:7px 11px;background:var(--card-2);border-left:2px solid var(--gold);border-radius:0 4px 4px 0;margin-bottom:8px}
+.unit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.ucard{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 3px 6px;text-align:center;transition:all .18s}
+.ucard:active{background:var(--paper-2);transform:scale(.96)}
+.ucard-art{height:44px;display:flex;align-items:center;justify-content:center}
+.ucard-art svg{max-width:100%;max-height:44px;width:auto;height:auto}
+.ucard b{display:block;font-size:9.5px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ucard i{display:inline-block;font-style:normal;font-size:8.5px;color:#fff;background:var(--red);border-radius:3px;padding:0 4px;margin-top:2px}
+.unit-detail{background:var(--card-2);border-radius:5px;padding:9px 11px;font-size:11px;line-height:1.7;color:var(--ink-2);margin-top:9px;min-height:34px}
+.unit-detail b{color:var(--red-d);font-family:var(--serif)}
+
+/* ---------- 12 拼一拼 ---------- */
+.puzzle-grid{width:270px;height:270px;margin:6px auto 8px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;background:var(--line);padding:3px;border-radius:6px;box-shadow:var(--shadow)}
+.ptile{border:none;padding:0;background-color:var(--card);background-repeat:no-repeat;cursor:pointer;border-radius:2px;transition:transform .15s,box-shadow .15s}
+.ptile:active{transform:scale(.95)}
+.ptile.sel{box-shadow:inset 0 0 0 3px var(--gold)}
+.ptile.ok{box-shadow:inset 0 0 0 2px rgba(140,22,27,.35)}
+.pmsg{text-align:center;font-size:12px;color:var(--red-d);font-family:var(--serif);letter-spacing:.08em;min-height:20px}
+.puzzle-ctl{display:flex;gap:8px;margin-top:7px}
+.puzzle-ctl button{height:38px;border:1px solid var(--line-d);background:var(--card);color:var(--ink-2);border-radius:4px;font-size:12px;font-family:var(--sans)}
+
 #selftest{position:absolute;left:-9999px;top:0;font-size:9px;white-space:pre-wrap}
 </style>
 </head>
@@ -296,7 +322,24 @@ h2{font-family:var(--serif);font-size:23px;line-height:1.32;margin:0 0 9px;font-
         <figcaption class="heritage-cap"><b>《鸟语花香》</b>　上部花朵、下部双鸟，中间靠枝与叶接住。</figcaption>
       </figure>
       <div class="spacer"></div>
-      <button class="cta" id="btn-to-fold2">动手试试</button>
+      <button class="cta" id="btn-to-fold2">看看十二个纹样</button>
+    </section>
+
+    <!-- 11 纹样谱系 -->
+    <section class="page" id="p11">
+      <div class="kicker">贰 · 纹样谱系</div>
+      <h2>十二个纹样单元</h2>
+      <p class="lead">一张窗花拆开看，是十二个单元。剪纸活在生活里——贴在窗上是窗花，结婚时是喜花，节庆时点灯是灯花，各有各的用处。</p>
+      <div class="use-chips" id="use-chips">
+        <button class="on" data-use="window">窗花</button>
+        <button data-use="wedding">喜花</button>
+        <button data-use="lantern">灯花</button>
+      </div>
+      <p class="use-note" id="use-note">窗花贴在窗纸上，透光见影，是北郭剪纸最常见的样子。</p>
+      <div class="unit-grid" id="unit-grid"></div>
+      <div class="unit-detail" id="unit-detail">点一个纹样，看它叫什么、用在哪一层。</div>
+      <div class="spacer"></div>
+      <button class="cta" id="btn-units-to-fold">记住了，去折纸</button>
     </section>
 
     <section class="page" id="p4">
@@ -387,7 +430,22 @@ h2{font-family:var(--serif);font-size:23px;line-height:1.32;margin:0 0 9px;font-
       </div>
       <p class="small" id="dn-text">白天：红纸贴在窗纸上，剪口透光。</p>
       <div class="spacer"></div>
-      <button class="cta" id="btn-to-end">看看我的作品</button>
+      <button class="cta" id="btn-to-puzzle">玩个拼图</button>
+    </section>
+
+    <!-- 12 拼一拼 -->
+    <section class="page" id="p12">
+      <div class="kicker">插曲 · 拼一拼</div>
+      <h2>把花拼回去</h2>
+      <p class="small">这张窗花被打散成九块。点两块交换位置，把它拼回原样——像艺人拼纹样一样。</p>
+      <div class="puzzle-grid" id="puzzle-grid"></div>
+      <p class="pmsg" id="pmsg">点两块交换</p>
+      <div class="puzzle-ctl">
+        <button id="btn-puzzle-shuffle">重新打乱</button>
+        <button id="btn-puzzle-hint">看原图提示</button>
+      </div>
+      <div class="spacer"></div>
+      <button class="cta" id="btn-puzzle-done">拼好了，做纪念卡</button>
     </section>
 
     <section class="page" id="p9">
@@ -498,7 +556,7 @@ const WRONG = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
   var ERRORS = [];
   window.addEventListener("error", function(e){ ERRORS.push(String(e.message)); });
 
-  var PAGES = ["p1","p2","p3","p4","p5","p6","p7","p8","p9","p10"];
+  var PAGES = ["p1","p2","p3","p11","p4","p5","p6","p7","p8","p12","p9","p10"];
   var RED = "#A81E24";
   var CX = 300, CY = 300, RAD = 280, CUT_W = 18;
 
@@ -561,6 +619,8 @@ const WRONG = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
     if (id==="p6") renderUnfold();
     if (id==="p7") renderCompose();
     if (id==="p8") renderFinal();
+    if (id==="p11") renderUnitGrid();
+    if (id==="p12") renderPuzzle();
     if (id==="p9" && state.cardUrl){ $("#card-big").src=state.cardUrl; }
   }
 
@@ -926,7 +986,8 @@ const WRONG = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
   /* ---------- 绑定 ---------- */
   $("#btn-start").addEventListener("click",function(){ go("p2"); });
   $("#btn-to-fold").addEventListener("click",function(){ go("p3"); });
-  $("#btn-to-fold2").addEventListener("click",function(){ go("p4"); });
+  $("#btn-to-fold2").addEventListener("click",function(){ go("p11"); });
+  $("#btn-units-to-fold").addEventListener("click",function(){ go("p4"); });
   $("#orig-1").addEventListener("click",function(){ showOrig(1); });
   $("#orig-2").addEventListener("click",function(){ showOrig(2); });
   $$(".fold-opt").forEach(function(b){
@@ -960,13 +1021,107 @@ const WRONG = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
   $$("#dn-seg button").forEach(function(b){
     b.addEventListener("click",function(){ state.night=(b.dataset.dn==="night"); renderFinal(); });
   });
-  $("#btn-to-end").addEventListener("click",function(){ go("p9"); renderEnd(); });
+  $("#btn-to-puzzle").addEventListener("click",function(){ go("p12"); });
+  $("#btn-puzzle-done").addEventListener("click",function(){ go("p9"); renderEnd(); });
   $("#btn-make-card").addEventListener("click",doMakeCard);
   $("#btn-again").addEventListener("click",function(){ resetAll(); go("p5"); });
   $("#btn-restart").addEventListener("click",function(){ resetAll(); go("p1"); });
   $("#veil").addEventListener("click",closeSheet);
   $$("[data-close]").forEach(function(b){ b.addEventListener("click",closeSheet); });
   $$("[data-sheet]").forEach(function(b){ b.addEventListener("click",function(){ openSheet(b.dataset.sheet); }); });
+
+  /* ---------- 11 纹样谱系 ---------- */
+  var USE_NOTES = {
+    window:"贴在窗纸上，透光见影，是北郭剪纸最常见的样子。花鸟题材、圆形团花，图个岁岁平安。",
+    wedding:"结婚时贴在门窗、器物上的喜花，多用团圆、并蒂、双鸟的纹样，讲究成双成对。",
+    lantern:"节庆点灯时贴在灯面上的灯花，图案要疏朗透光，剪口细密才亮得好看。"
+  };
+  function renderUnitGrid(){
+    var grid=$("#unit-grid");
+    if (!grid || grid.children.length) return;
+    grid.innerHTML="";
+    UNITS.forEach(function(u){
+      var b=document.createElement("button");
+      b.className="ucard";
+      b.dataset.code=u.code;
+      b.innerHTML='<span class="ucard-art">'+inst(dispSvg(u))+'</span><b>'+u.name+'</b><i>'+u.layer+'</i>';
+      b.addEventListener("click",function(){
+        var d=$("#unit-detail");
+        if (d) d.innerHTML="<b>"+u.code+" "+u.name+"</b>（"+u.layer+"）　"+u.use+"<br>位置："+u.pos;
+        $$("#unit-grid .ucard").forEach(function(x){ x.style.borderColor=""; });
+        b.style.borderColor="var(--red)";
+      });
+      grid.appendChild(b);
+    });
+  }
+  function bindUses(){
+    $$("#use-chips button").forEach(function(b){
+      b.addEventListener("click",function(){
+        $$("#use-chips button").forEach(function(x){ x.classList.toggle("on",x===b); });
+        $("#use-note").textContent=USE_NOTES[b.dataset.use]||"";
+      });
+    });
+  }
+
+  /* ---------- 12 拼一拼 ---------- */
+  var puzzleSrc="", puzzleOrder=[], puzzleSel=-1;
+  function puzzleImage(){
+    var parts = SCHEMES.A.layers.map(innerSvg).join("");
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">'+parts+"</svg>";
+    return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+  }
+  function renderPuzzle(){
+    if (!puzzleSrc) puzzleSrc=puzzleImage();
+    if (!puzzleOrder.length) shufflePuzzle();
+    paintPuzzle();
+  }
+  function shufflePuzzle(){
+    var a=[0,1,2,3,4,5,6,7,8];
+    var done=false;
+    for(var guard=0;guard<40&&!done;guard++){
+      for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; }
+      done=a.some(function(v,k){ return v!==k; });
+    }
+    puzzleOrder=a; puzzleSel=-1;
+    var m=$("#pmsg"); if(m) m.textContent="点两块交换";
+    paintPuzzle();
+  }
+  function paintPuzzle(){
+    var grid=$("#puzzle-grid"); if(!grid) return;
+    if (!grid.children.length){
+      for(var k=0;k<9;k++){
+        var b=document.createElement("button");
+        b.className="ptile"; b.dataset.slot=k;
+        b.addEventListener("click",function(){ puzzleTap(+this.dataset.slot); });
+        grid.appendChild(b);
+      }
+    }
+    $$("#puzzle-grid .ptile").forEach(function(el,slot){
+      var piece=puzzleOrder[slot];
+      var col=piece%3, row=Math.floor(piece/3);
+      el.style.backgroundImage="url('"+puzzleSrc+"')";
+      el.style.backgroundSize="300% 300%";
+      el.style.backgroundPosition=(col*50)+"% "+(row*50)+"%";
+      el.classList.toggle("sel",slot===puzzleSel);
+      el.classList.toggle("ok",slot===piece);
+    });
+  }
+  function puzzleTap(slot){
+    if (puzzleSel<0){ puzzleSel=slot; paintPuzzle(); return; }
+    if (puzzleSel===slot){ puzzleSel=-1; paintPuzzle(); return; }
+    var t=puzzleOrder[puzzleSel]; puzzleOrder[puzzleSel]=puzzleOrder[slot]; puzzleOrder[slot]=t;
+    puzzleSel=-1; paintPuzzle();
+    var solved=puzzleOrder.every(function(v,k){ return v===k; });
+    var m=$("#pmsg");
+    if(m) m.textContent=solved?"拼好了！这就是完整的一张窗花":"点两块交换";
+  }
+  function bindPuzzle(){
+    var sh=$("#btn-puzzle-shuffle"); if(sh) sh.addEventListener("click",shufflePuzzle);
+    var hint=$("#btn-puzzle-hint");
+    if(hint) hint.addEventListener("click",function(){
+      var m=$("#pmsg"); if(m) m.textContent="看形状与纹样的连贯处：花鸟在上、枝蔓在下。";
+    });
+  }
 
   /* ---------- 弹层内容 ---------- */
   function fillSheets(){
@@ -999,7 +1154,7 @@ const WRONG = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
   /* ---------- 启动 ---------- */
   function boot(){
     paintChrome(); renderCover(); renderFoldArts(); renderPrologue(); fillSheets();
-    bindCut(); updateCutUI();
+    bindCut(); bindUses(); bindPuzzle(); updateCutUI();
     if (_qs.demo){
       state.folds=8; renderFoldArts();
       ["crescent","saw","hole","petal"].forEach(addPreset);
@@ -1015,15 +1170,22 @@ const WRONG = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
   async function runSelftest(){
     try{
       go("p1"); await wait(70);
-      assert(PAGES.length===10,"共 10 页",String(PAGES.length));
-      assert(PAGES.every(function(id){ return !!document.getElementById(id); }),"10 页都存在");
+      assert(PAGES.length===12,"共 12 页",String(PAGES.length));
+      assert(PAGES.every(function(id){ return !!document.getElementById(id); }),"12 页都存在");
       assert(!!$("#btn-start")&&!$("#btn-start").disabled,"封面有开始按钮");
       $("#btn-start").click(); await wait(100);
       assert(state.page==="p2","开始 → 序章");
       $("#btn-to-fold").click(); await wait(80);
       assert(state.page==="p3","序章 → 溯源");
       $("#btn-to-fold2").click(); await wait(80);
-      assert(state.page==="p4","溯源 → 折纸");
+      assert(state.page==="p11","溯源 → 纹样谱系");
+      assert($$("#unit-grid .ucard").length===12,"纹样 12 格",String($$("#unit-grid .ucard").length));
+      $$("#unit-grid .ucard")[4].click(); await wait(40);
+      assert($("#unit-detail").textContent.indexOf("角花")>=0,"点纹样出详情");
+      $$("#use-chips button")[1].click(); await wait(40);
+      assert($("#use-note").textContent.indexOf("喜花")>=0,"用途切换生效");
+      $("#btn-units-to-fold").click(); await wait(80);
+      assert(state.page==="p4","谱系 → 折纸");
       $$(".fold-opt")[2].click(); await wait(50);
       assert(state.folds===8,"选八折生效",String(state.folds));
       $$(".fold-opt")[0].click(); await wait(50);
@@ -1070,8 +1232,16 @@ const WRONG = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
       $$("#dn-seg button")[1].click(); await wait(60);
       assert(state.night===true,"切到夜里");
       assert($("#final-stage").innerHTML!==f0,"夜里重绘");
-      $("#btn-to-end").click(); await wait(100);
-      assert(state.page==="p9","贴窗 → 成卡");
+      $("#btn-to-puzzle").click(); await wait(120);
+      assert(state.page==="p12","贴窗 → 拼图");
+      assert($$("#puzzle-grid .ptile").length===9,"拼图 9 块",String($$("#puzzle-grid .ptile").length));
+      $$("#puzzle-grid .ptile")[0].click(); await wait(30);
+      $$("#puzzle-grid .ptile")[1].click(); await wait(30);
+      $("#btn-puzzle-shuffle").click(); await wait(30);
+      $("#btn-puzzle-hint").click(); await wait(30);
+      assert($("#pmsg").textContent.indexOf("花鸟在上")>=0,"拼图提示生效");
+      $("#btn-puzzle-done").click(); await wait(100);
+      assert(state.page==="p9","拼图 → 成卡");
       $("#btn-make-card").click(); await wait(900);
       assert(state.cardUrl.indexOf("data:image/png")===0,"纪念卡为 PNG");
       assert($("#card-big").src.indexOf("data:image/png")===0,"纪念卡图已显示");
